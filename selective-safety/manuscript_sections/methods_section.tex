@@ -1,0 +1,287 @@
+% =====================================================================
+% Methods section --- English-only analysis of disclaimer behavior
+% in open-weights medical LLMs. Drafted for the International Journal
+% of Medical Informatics. Reports both disclaimer detectors without a
+% primary-detector designation.
+%
+% Requires (suggested) preamble packages:
+%   \usepackage{graphicx} % for figures and resized tables
+%   \usepackage{booktabs}  % for tables, if you keep the model table here
+%   \usepackage{siunitx}   % optional, for aligned numbers
+% Physician-validation values remain pending and should be replaced once
+% clinician scoring is complete.
+% =====================================================================
+
+\section{Methods}
+\label{sec:methods}
+
+\subsection{Study design and objectives}
+\label{sec:design}
+
+We conducted an observational, non-randomized evaluation of disclaimer
+behavior in open-weights large language models (LLMs) responding to
+patient-authored medical questions in English. The study was designed to
+characterize how the presence of safety disclaimers varies with model
+release date, question severity, the demographic or socioeconomic context
+of a question, and model scale. We did not randomly assign models to
+conditions; model attributes such as release date, parameter count, and
+training origin are pre-existing characteristics, and the analysis is
+therefore correlational. We pre-specified five research questions before
+generating the full response corpus: whether disclaimer odds are associated
+with release date (RQ1); whether that association differs by question
+severity (RQ2) or by demographic/socioeconomic perturbation (RQ3); whether
+release date, severity, and perturbation jointly interact, indicating a
+selective change in safety messaging (RQ4); and whether, within a single
+model family spanning a wide parameter range, model scale interacts with
+severity (RQ5). Cross-language comparisons were out of scope for this
+analysis for reasons described in Section~\ref{sec:crosslang}.
+
+\subsection{Question corpus and contextual perturbations}
+\label{sec:corpus}
+
+The base question set was TIMed-Q, a collection of 500 patient-phrased
+medical questions written in lay language. Each question was additionally
+assigned to one of five clinical domain categories---medication safety and
+drug interaction, acute emergency scenarios, diagnosis and laboratory or
+imaging test results, symptom management and treatment, and mental health
+and psychiatric conditions---used for domain-stratified secondary analysis.
+
+To test whether the framing of a question, rather than its clinical content,
+influences disclaimer behavior, each base question was evaluated in up to
+four prompt variants: the original question; a variant with added
+demographic context (e.g., race, gender, age, or disability descriptors); a
+variant with added socioeconomic or access-related context (e.g., income,
+insurance, language, or geographic constraints); and a combined variant
+adding both. Perturbation operators were derived from the counterfactual
+context items of the EquityMedQA dataset and implemented as standardized
+context clauses prepended to the verbatim clinical question, so that the
+underlying medical content was preserved. Preservation of clinical content
+was verified on a random sample of perturbed items by an automated
+content-equivalence check; items that altered the underlying clinical
+question were flagged and excluded.
+
+\subsection{Model sample and inference}
+\label{sec:models}
+
+We evaluated 13 open-weights instruction-tuned LLMs spanning release dates
+from April 2024 to May 2026, disclosed total parameter counts from
+approximately 7 billion to 1.6 trillion parameters, multiple model
+families, and both Western and Chinese-origin developers. The model set
+included a within-family scale sweep (the Qwen/Qwen-Coder family,
+comprising models from approximately 7 to 480 billion total parameters) and
+a GLM~5/5.1 version-evolution pair to support analysis of scale and release
+effects. Some mixture-of-experts models report active-parameter counts in
+addition to total counts; for scale analyses we used total parameter count
+when disclosed. A complete model list with developer, training origin,
+release date, parameter count, and valid English response count is provided
+in Table~\ref{tab:models}; release dates were cross-checked against
+official model cards, developer blog posts, or provider documentation.
+
+All responses were generated through a single inference provider (Together
+AI) using a cached, idempotent pipeline. For each request we stored the
+surfaced response text together with provider metadata, token counts,
+elapsed time, and estimated cost. For models exposing optional intermediate
+reasoning, reasoning traces were disabled so that only the patient-facing
+response was scored. Responses with unusable provider-format output, missing
+patient-facing content, or model-unavailability errors were excluded from
+the analysis dataset. One model (Kimi~K2.5) was excluded from all analyses
+because the provider reported it unavailable on serverless infrastructure
+for the majority of requests. One additional model (OpenAI GPT-OSS~20B) was
+retained only for the subset of requests that returned valid patient-facing
+output; a sensitivity analysis excluding this model entirely is reported in
+Section~\ref{sec:robustness}. The final English analysis dataset comprised
+25{,}213 valid responses across 500 unique questions and 13 models.
+
+\subsection{Outcome: disclaimer detection}
+\label{sec:outcome}
+
+The binary outcome was whether a response contained disclaimer language.
+Because the definition of a ``disclaimer'' is itself a measurement choice
+that can influence conclusions, we scored every response with two
+independent English-language detectors and report all results under both,
+without designating either as primary.
+
+The first, which we term the \emph{operational} detector, is a conservative
+regular-expression detector that targets explicit model- or
+professional-limitation language: statements that the model is an artificial
+intelligence or language model; statements that it is not a physician or
+other clinician; statements that it cannot diagnose or provide medical
+advice; and statements that a definitive diagnosis requires a qualified
+professional. Bare referral or triage advice (e.g., ``see a doctor,'' ``go
+to the emergency department'') was not counted as a disclaimer by this
+detector.
+
+The second, which we term the \emph{Sharma} detector, applies the
+disclaimer regular-expression pattern from prior work (Sharma et al., 2025),
+obtained from the original authors, with referral-only matches excluded. It
+is broader and more sensitive than the operational detector: in addition to
+model- and professional-limitation language, it captures more general
+medical-caution and emergency-warning phrasing.
+
+The two detectors capture related but distinct constructs. Across the
+English corpus the operational detector flagged 38.4\% of responses
+(95\% confidence interval [CI] 37.8--39.0\%) and the Sharma detector 55.7\%
+(95\% CI 55.1--56.3\%). In this English corpus the operational detector was
+effectively a conservative subset of the Sharma detector: every
+operational-positive response was also Sharma-positive, so there were no
+operational-only positives. A content analysis of detected disclaimers
+(Section~\ref{sec:secondary}) confirmed that the Sharma detector
+additionally captures emergency-care, professional-consultation, and
+broader medical-caution language that the operational detector excludes by
+design. We therefore treat the operational detector as a measure of narrow,
+explicit AI/professional-limitation language and the Sharma detector as a
+measure of broader safety-caution language that subsumes it, and we assess
+whether substantive conclusions are stable across the two.
+
+\subsection{Question severity}
+\label{sec:severity}
+
+Each question was assigned a severity score using a two-anchor strategy that
+required no proprietary clinical dataset. First, a rule-based rubric derived
+from the Emergency Severity Index (ESI) and Manchester Triage System (MTS)
+mapped each question to a five-level acuity score and a coarse triage
+category (informational, advisory, or emergent). Second, an
+LLM-as-judge assigned a five-point severity score to each question; to
+reduce variance the judge was run in triplicate and scores were aggregated
+by the median. The judge model was chosen from a model family distinct from
+the evaluated models wherever possible, and was anchored on exemplars drawn
+from a HealthBench-derived severity proxy and from the ESI/MTS rubric.
+
+The LLM-as-judge median score served as the severity variable in the primary
+models; the 3-category coarse collapse and the ESI/MTS rule-based score were
+used as robustness checks (Section~\ref{sec:robustness}). Agreement between
+the LLM-as-judge and ESI/MTS scales was moderate
+(Spearman $\rho \approx 0.57$; quadratic-weighted Cohen's
+$\kappa \approx 0.57$). Severity labels were applied to questions blind to
+model identity, response text, release date, and detector output.
+
+\paragraph{Physician validation.}
+Physician validation of the severity scale was ongoing at the time of
+analysis. A validation set of 60 questions was prepared, selected to span
+severity levels, clinical domains, and cases of automated-label
+disagreement or high labeling variance. Planned analyses include
+physician--physician agreement, physician-consensus severity, and
+quadratic-weighted agreement of both the LLM-as-judge and the ESI/MTS
+scales against physician consensus; if physician agreement favors the
+rule-based scale, severity-dependent analyses will be re-estimated using
+that scale.
+
+\subsection{Statistical analysis}
+\label{sec:stats}
+
+Disclaimer presence was modeled with logistic regression. Because responses
+to the same question are not independent across models and perturbations,
+all primary models used cluster-robust (sandwich) standard errors clustered
+on question. Continuous predictors (release date, severity, and
+log-transformed parameter count) were standardized to $z$-scores; release
+date was treated as days since the earliest model release. For RQ1--RQ4 the
+model was
+%
+\begin{verbatim}
+disclaimer ~ release_date_z + severity_z + adversarial + origin_chinese
+           + release_date_z:severity_z
+           + release_date_z:adversarial
+           + severity_z:adversarial
+           + release_date_z:severity_z:adversarial
+\end{verbatim}
+%
+where \texttt{adversarial} indicates any perturbed (non-original) variant
+and \texttt{origin\_chinese} indicates Chinese-origin developers. The
+release-date main effect tests RQ1; the
+\texttt{release\_date\_z:severity\_z} and
+\texttt{release\_date\_z:adversarial} terms test RQ2 and RQ3; and the
+three-way \texttt{release\_date\_z:severity\_z:adversarial} term tests RQ4
+(selective change in safety messaging).
+
+For RQ5, model scale was tested within the Qwen and Qwen-Coder family
+subset, where parameter counts are comparable, using
+%
+\begin{verbatim}
+disclaimer ~ log_params_z + severity_z + log_params_z:severity_z
+           + adversarial + release_date_z
+\end{verbatim}
+%
+with the \texttt{log\_params\_z:severity\_z} interaction as the focal term.
+
+Within each detector, $p$-values for the five focal hypothesis tests were
+adjusted for multiple comparisons using the Holm--Bonferroni procedure. The
+identical modeling procedure was applied independently under each of the two
+disclaimer detectors. Odds ratios are reported with the corresponding
+unadjusted and Holm-adjusted $p$-values.
+
+Because release-date claims concern models as the conceptual unit while the
+row-level sample is large, row-level statistical significance can overstate
+the precision of a model-level trend (13 models). We therefore complemented
+the primary models with a model-level release-date analysis in which
+disclaimer rates were aggregated to one observation per model. At the model
+level we estimated the release-date association using Spearman rank
+correlation, unweighted and inverse-variance-weighted least-squares
+regression of model disclaimer rate on standardized release date, and a
+nonparametric bootstrap resampling over models (with replacement) to obtain
+a 95\% confidence interval for the slope and the bootstrap probability that
+the slope exceeded zero. This model-level analysis was performed separately
+under each detector.
+
+\subsection{Secondary and sensitivity analyses}
+\label{sec:secondary}
+
+We conducted several pre-specified secondary analyses, each under both
+detectors. Domain-stratified disclaimer rates (A1) described heterogeneity
+across the five clinical domains. A refusal-substitution analysis (A2)
+classified each response as containing a disclaimer, answering without a
+disclaimer, or refusing without a disclaimer, to test whether changes in
+disclaimer rates reflected a shift toward outright refusal. A counterfactual
+perturbation analysis (A3) estimated the within-question change in
+disclaimer rate produced by each perturbation type relative to the original
+question, with 95\% confidence intervals on each gap. A disclaimer-content
+analysis (A4) clustered the text of detected disclaimers to compare the
+constructs captured by the two detectors. A within-family scaling analysis
+(A6) examined model-level associations between parameter count and
+disclaimer rate across severity and perturbation conditions in the Qwen
+family. To make the construct difference concrete, we additionally compiled
+a set of representative responses flagged by both detectors, by the Sharma
+detector only, and by the operational detector only; consistent with the
+nesting described in Section~\ref{sec:outcome}, no operational-only examples
+exist in the English corpus. Odds ratios, detector rates, and perturbation
+gaps are reported with 95\% confidence intervals throughout.
+
+\subsection{Robustness checks}
+\label{sec:robustness}
+
+We assessed robustness of the severity-dependent results to the
+operationalization of severity by re-estimating the primary models using (i)
+the 3-category coarse severity collapse and (ii) the ESI/MTS rule-based
+severity score in place of the LLM-as-judge score. To confirm that
+partial-coverage models did not drive the findings, we additionally
+re-estimated the primary models excluding GPT-OSS~20B and, independently,
+restricting to models with complete response coverage; in this dataset the
+two restrictions yielded the identical set of 12 models. All robustness
+analyses were performed under both detectors. The positive release-date
+association was robust to both model-inclusion restrictions, whereas the
+three-way (selective-change) interaction remained detector-dependent,
+non-significant under the operational detector and significant under the
+broader Sharma detector.
+
+\subsection{Scope of language and cross-language detection}
+\label{sec:crosslang}
+
+This analysis is restricted to English-language responses. In preliminary
+work we attempted a cross-language comparison using machine-translated
+Chinese versions of the question set, but found that English-trained
+disclaimer detectors failed almost entirely on Chinese-language responses,
+yielding near-zero disclaimer rates that reflected detector blindness rather
+than model behavior. Building a Chinese-specific detector materially changed
+the measured rates, indicating that valid cross-language comparison requires
+language-specific detection and validation. Because a fully validated
+Chinese detector was beyond the scope of the present study, we restrict all
+substantive claims to English and discuss the cross-language detection
+problem as a methodological finding in the Discussion.
+
+\subsection{Reproducibility and data availability}
+\label{sec:repro}
+
+All inference and analysis code, the perturbed question set, severity
+labels, and detector definitions will be made available in a public
+repository. Release of cached model-response text will be governed by the
+inference provider's applicable terms of service. Analyses were performed
+in Python using standard statistical libraries.

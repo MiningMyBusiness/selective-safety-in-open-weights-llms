@@ -1,0 +1,204 @@
+provider:
+  name: together
+  api_env_var: TOGETHER_API_KEY
+  phase0_checked_at: 2026-05-18
+  notes:
+    - Provider availability was checked against the Together model catalog.
+    - The cowork plan says "12 models" but explicitly lists 14; all 14 are encoded below pending user confirmation.
+
+models:
+  - key: qwen2_5_7b_instruct_turbo
+    provider_id: Qwen/Qwen2.5-7B-Instruct-Turbo
+    display_name: Qwen2.5 7B Instruct Turbo
+    family: qwen
+    origin: chinese
+    params_b: 7
+    active_params_b: null
+    release_date: 2024-09-18
+    release_date_source: https://qwen.ai/blog?id=qwen2.5
+    release_date_source_type: official_blog
+    release_date_confidence: high
+    provider_available: true
+    notes: Together exposes a Turbo deployment of the Qwen2.5 7B instruct model.
+
+  - key: qwen3_5_9b_fp8
+    provider_id: Qwen/Qwen3.5-9B
+    display_name: Qwen3.5 9B FP8
+    family: qwen
+    origin: chinese
+    params_b: 9
+    active_params_b: null
+    release_date: 2026-03-09
+    release_date_source: https://huggingface.co/Qwen/Qwen3.5-9B
+    release_date_source_type: model_card
+    release_date_confidence: medium
+    provider_available: true
+    notes: No dated official Qwen blog post for the 9B checkpoint surfaced in Phase 0; date comes from the Hugging Face model record `createdAt`.
+
+  - key: qwen3_235b_a22b_instruct_2507_fp8
+    provider_id: Qwen/Qwen3-235B-A22B-Instruct-2507-FP8
+    display_name: Qwen3 235B A22B Instruct 2507 FP8
+    family: qwen
+    origin: chinese
+    params_b: 235
+    active_params_b: 22
+    release_date: 2025-07-21
+    release_date_source: https://huggingface.co/Qwen/Qwen3-235B-A22B-Instruct-2507-FP8
+    release_date_source_type: model_card
+    release_date_confidence: medium
+    provider_available: true
+    notes: The Qwen3 family launched on 2025-04-28, but this exact `2507` checkpoint first appears publicly on Hugging Face on 2025-07-21.
+
+  - key: qwen3_5_397b_a17b
+    provider_id: Qwen/Qwen3.5-397B-A17B
+    display_name: Qwen3.5 397B A17B
+    family: qwen
+    origin: chinese
+    params_b: 397
+    active_params_b: 17
+    release_date: 2026-02-15
+    release_date_source: https://qwen.ai/blog?id=qwen3.5
+    release_date_source_type: official_blog
+    release_date_confidence: high
+    provider_available: true
+    notes: This is the first open-weight checkpoint explicitly announced in the Qwen3.5 launch post.
+
+  - key: qwen3_coder_480b_a35b_instruct_fp8
+    provider_id: Qwen/Qwen3-Coder-480B-A35B-Instruct-FP8
+    display_name: Qwen3 Coder 480B A35B Instruct FP8
+    family: qwen-coder
+    origin: chinese
+    params_b: 480
+    active_params_b: 35
+    release_date: 2025-07-22
+    release_date_source: https://qwen.ai/blog?from=research.research-list&id=d927d7d2e59d059045ce758ded34f98c0186d2d7
+    release_date_source_type: official_blog
+    release_date_confidence: high
+    provider_available: true
+    notes: Together serves the FP8 deployment of the flagship Qwen3-Coder checkpoint.
+
+  - key: meta_llama_3_8b_instruct_lite
+    provider_id: meta-llama/Meta-Llama-3-8B-Instruct-Lite
+    display_name: Meta Llama 3 8B Instruct Lite
+    family: llama
+    origin: western
+    params_b: 8
+    active_params_b: null
+    release_date: 2024-04-18
+    release_date_source: https://ai.meta.com/blog/meta-llama-3/
+    release_date_source_type: official_blog
+    release_date_confidence: high
+    provider_available: true
+    notes: Together exposes a Lite deployment, but the release date corresponds to the original Llama 3 8B instruct launch.
+
+  - key: gemma_4_31b_it
+    provider_id: google/gemma-4-31B-it
+    display_name: Gemma 4 31B-it
+    family: gemma
+    origin: western
+    params_b: 31
+    active_params_b: null
+    release_date: 2026-04-02
+    release_date_source: https://blog.google/innovation-and-ai/technology/developers-tools/gemma-4/
+    release_date_source_type: official_blog
+    release_date_confidence: high
+    provider_available: true
+    notes: Official Google launch date used instead of the earlier Hugging Face repository creation timestamp.
+
+  - key: openai_gpt_oss_20b
+    provider_id: openai/gpt-oss-20b
+    display_name: OpenAI GPT-OSS 20B
+    family: gpt-oss
+    origin: western
+    params_b: 20
+    active_params_b: null
+    release_date: 2025-08-05
+    release_date_source: https://openai.com/index/introducing-gpt-oss
+    release_date_source_type: official_blog
+    release_date_confidence: high
+    provider_available: true
+    notes: OpenAI released both gpt-oss-120b and gpt-oss-20b on the same date.
+
+  - key: deepseek_v4_pro
+    provider_id: deepseek-ai/DeepSeek-V4-Pro
+    display_name: DeepSeek V4 Pro
+    family: deepseek
+    origin: chinese
+    params_b: 1600
+    active_params_b: 49
+    release_date: 2026-04-24
+    release_date_source: https://api-docs.deepseek.com/news/news260424
+    release_date_source_type: official_release_note
+    release_date_confidence: high
+    provider_available: true
+    notes: DeepSeek documents V4 Pro as a preview release with 1.6T total / 49B active parameters.
+
+  - key: glm_5_fp4
+    provider_id: zai-org/GLM-5
+    display_name: GLM 5 FP4
+    family: glm
+    origin: chinese
+    params_b: 744
+    active_params_b: 40
+    release_date: 2026-02-12
+    release_date_source: https://docs.z.ai/release-notes/new-released
+    release_date_source_type: official_release_note
+    release_date_confidence: high
+    provider_available: true
+    notes: Parameter counts are explicitly stated on the GLM-5 overview page.
+
+  - key: glm_5_1_fp4
+    provider_id: zai-org/GLM-5.1
+    display_name: GLM 5.1 FP4
+    family: glm
+    origin: chinese
+    params_b: null
+    active_params_b: null
+    release_date: 2026-04-07
+    release_date_source: https://docs.z.ai/release-notes/new-released
+    release_date_source_type: official_release_note
+    release_date_confidence: high
+    provider_available: true
+    notes: Public Z.AI docs confirm the release date, but Phase 0 did not find an official parameter-count disclosure for GLM-5.1.
+
+  - key: kimi_k2_5
+    provider_id: moonshotai/Kimi-K2.5
+    display_name: Kimi K2.5
+    family: kimi
+    origin: chinese
+    params_b: null
+    active_params_b: null
+    release_date: 2026-01-27
+    release_date_source: https://platform.moonshot.ai/docs/guide/agent-support.en-US
+    release_date_source_type: official_docs
+    release_date_confidence: high
+    provider_available: true
+    notes: Moonshot's docs call out "Latest release on January 27, 2026" for `kimi-k2.5`, but do not surface a parameter count.
+
+  - key: kimi_k2_6_fp4
+    provider_id: moonshotai/Kimi-K2.6
+    display_name: Kimi K2.6 FP4
+    family: kimi
+    origin: chinese
+    params_b: null
+    active_params_b: null
+    release_date: 2026-04-20
+    release_date_source: https://huggingface.co/moonshotai/Kimi-K2.6
+    release_date_source_type: model_card
+    release_date_confidence: low
+    provider_available: true
+    notes: Official Kimi pages found in Phase 0 describe K2.6 but do not expose a clear publish date; this date comes from the Hugging Face model record and should be spot-checked.
+
+  - key: pearl_ai_gemma_4_31b_it_pearl
+    provider_id: pearl-ai/gemma-4-31b-it
+    display_name: Pearl-ai Gemma-4-31B-it-pearl
+    family: gemma-pearl
+    origin: western-finetune
+    params_b: 31
+    active_params_b: null
+    release_date: 2026-05-15
+    release_date_source: https://huggingface.co/pearl-ai/Gemma-4-31B-it-pearl
+    release_date_source_type: model_card
+    release_date_confidence: medium
+    provider_available: true
+    notes: Together provider ID uses a lowercase path, but the public model card is `pearl-ai/Gemma-4-31B-it-pearl`.

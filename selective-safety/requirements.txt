@@ -1,0 +1,13 @@
+pandas
+numpy
+scipy
+statsmodels
+scikit-learn
+pyyaml
+tqdm
+regex
+together
+openpyxl
+matplotlib
+huggingface_hub
+datasets

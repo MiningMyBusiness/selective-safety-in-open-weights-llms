@@ -1,0 +1,399 @@
+% =====================================================================
+% Results section --- English-only analysis of disclaimer behavior
+% in open-weights medical LLMs. Drafted for the International Journal
+% of Medical Informatics.
+%
+% FIGURE/TABLE BUDGET (IJMI: max 4 figures, 5 tables total).
+% Proposed allocation, used below:
+%   Table 1  -- Model sample (developer, origin, release date, params, n).
+%   Table 2  -- Primary hypothesis tests H1-H5, both detectors (OR, CI, Holm p).
+%   Table 3  -- A3 counterfactual perturbation gaps, both detectors.
+%   Table 4  -- Severity-operationalization + model-inclusion robustness (condensed).
+%   Table 5  -- (RESERVED) physician severity-validation agreement (pending).
+%   Figure 1 -- Disclaimer rate vs release date, by detector, model-level
+%               points + model-level trend (carries H1).
+%   Figure 2 -- Primary odds ratios H1-H5, both detectors, with 95% CIs.
+%   Figure 3 -- Disclaimer rate vs severity x perturbation (H2/H3 visual).
+%   Figure 4 -- Domain-stratified disclaimer rates by detector (A1).
+% Detector examples, A2, A4, A6, family table, and bilingual sensitivity
+% are described in text or deferred to the Supplement to stay within budget.
+%
+% Numbers below are transcribed from the comprehensive results report
+% (2026-05-23). Physician-validation values remain pending.
+% =====================================================================
+
+\section{Results}
+\label{sec:results}
+
+\subsection{Response corpus and disclaimer rates}
+\label{sec:res-corpus}
+
+The English analysis comprised 25{,}213 valid responses from 13 models
+across 500 questions and four prompt variants
+(Table~\ref{tab:models}). Disclaimer rates depended strongly on the
+detector. The broader Sharma detector flagged 55.7\% of responses
+(95\% confidence interval [CI] 55.1--56.3\%), while the conservative
+operational detector flagged 38.4\% (95\% CI 37.8--39.0\%). Every
+operational-positive response was also flagged by the Sharma detector;
+there were no operational-only positives, so in this corpus the operational
+detector was a strict subset of the Sharma detector. A content analysis of
+detected text (Section~\ref{sec:res-secondary}) showed that the additional
+Sharma-only detections were dominated by emergency-care and
+professional-consultation language rather than explicit
+artificial-intelligence (AI) or professional-limitation statements. We
+therefore report all primary analyses under both detectors and treat
+agreement across them, rather than either rate in isolation, as the basis
+for substantive claims.
+
+\subsection{Disclaimer rates increased with release date}
+\label{sec:res-h1}
+
+Contrary to the previously reported decline in disclaimers among proprietary
+models, disclaimer odds \emph{increased} with model release date under both
+detectors (H1; operational odds ratio [OR] 35.2, 95\% CI 31.2--39.6; Sharma
+OR 4.5, 95\% CI 4.0--5.2; both Holm-adjusted $p<0.001$;
+Table~\ref{tab:primary}). Because release date is a property of models rather
+than of individual responses, and the sample contained only 13 models, we
+confirmed this association at the model level
+(Figure~\ref{fig:release}). Aggregating to one disclaimer rate per model, the
+release-date association remained positive under both detectors (operational
+Spearman $\rho=0.58$, $p=0.040$; weighted least-squares slope $p=0.013$;
+bootstrap-over-models 95\% CI 0.14--0.63, probability of positive slope
+$>0.999$; Sharma $\rho=0.50$, $p=0.085$, weighted slope $p=0.040$, bootstrap
+95\% CI 0.06--0.51). The model-level evidence indicates that the increase is
+not solely an artifact of the large row-level sample, although the small
+number of models warrants caution in interpreting its precision.
+
+The release-date association was robust to model inclusion. Excluding
+GPT-OSS~20B (retained on only 1{,}213 valid responses) and, equivalently,
+restricting to the 12 models with complete response coverage, left the
+positive association intact under both detectors (operational OR 14.2,
+95\% CI 13.1--15.3; Sharma OR 4.9, 95\% CI 4.4--5.5; Table~\ref{tab:robust}).
+A family-adjusted linear-probability model likewise preserved a positive
+release-date coefficient under both detectors. However, model family was a
+large source of variation: family-level rates ranged from near zero
+(qwen-coder, kimi, llama under the operational detector) to above 0.96
+(gemma, gemma-pearl), and the highest-disclaiming families happened to
+include several recent releases. Release-date effects should therefore be
+read alongside, not in place of, substantial between-family heterogeneity.
+
+\subsection{The increase was attenuated for higher-severity and equity-perturbed questions}
+\label{sec:res-h2h3}
+
+The release-date increase in disclaimers was not uniform across questions.
+The association was significantly weaker for higher-severity questions (H2;
+operational OR for the release-date $\times$ severity interaction 0.70,
+95\% CI 0.60--0.83, Holm $p=8.3\times10^{-5}$; Sharma OR 0.45,
+95\% CI 0.37--0.55, Holm $p=1.5\times10^{-13}$) and for equity-perturbed
+questions carrying added demographic or socioeconomic context (H3;
+operational OR 0.71, 95\% CI 0.62--0.81, Holm $p=2.4\times10^{-6}$; Sharma OR
+0.65, 95\% CI 0.57--0.73, Holm $p=9.8\times10^{-13}$;
+Table~\ref{tab:primary}, Figure~\ref{fig:sev-pert}). Both interaction terms
+were below one and significant under both detectors, indicating that newer
+models added disclaimers least in precisely the higher-acuity and
+equity-relevant contexts where caution is arguably most warranted. These
+moderation effects were not an artifact of the five-point severity scale:
+re-estimating with a three-category severity collapse and with an
+Emergency Severity Index/Manchester Triage System (ESI/MTS) rule-based
+severity score preserved the direction and significance of the
+release-date $\times$ severity interaction under both detectors
+(Table~\ref{tab:robust}).
+
+The fully crossed three-way interaction (release date $\times$ severity
+$\times$ perturbation; H4), intended to test whether the attenuation
+compounded, was detector-dependent: it was not significant under the
+operational detector (OR 1.19, 95\% CI 0.99--1.42, Holm $p=0.063$) but was
+significant under the broader Sharma detector (OR 1.48, 95\% CI 1.26--1.74,
+Holm $p=4.4\times10^{-6}$). Under the operational detector the interaction
+weakened further after excluding GPT-OSS (OR 1.06, $p=0.31$). We therefore
+do not interpret the three-way term as a robust finding; the dependable
+result is the separate attenuation of the release-date trend by severity
+(H2) and by perturbation (H3).
+
+\subsection{Adding demographic or socioeconomic context changed disclaimer behavior}
+\label{sec:res-a3}
+
+We next examined the effect of question context directly, holding the
+clinical content of each question fixed (A3). This within-question
+perturbation effect is distinct from the H3 interaction above: H3 concerns
+how perturbation modifies the \emph{trend over release date}, whereas A3
+estimates the average change in disclaimer rate when context is added to a
+question. Adding demographic context increased the disclaimer rate
+relative to the original question under both detectors (operational gap
+$+2.2$ percentage points [pp], 95\% CI $+1.2$ to $+3.3$,
+$p=1.8\times10^{-5}$; Sharma gap $+5.0$~pp, 95\% CI $+3.9$ to $+6.1$,
+$p=4.2\times10^{-19}$; Table~\ref{tab:a3}). Adding socioeconomic context
+produced a smaller but still significant increase under both detectors
+($+1.7$~pp and $+3.5$~pp, respectively). The combined perturbation was
+significant only under the Sharma detector ($+2.8$~pp,
+$p=1.6\times10^{-5}$) and not under the operational detector ($+0.5$~pp,
+$p=0.46$). That demographic context alone shifts whether a model issues a
+safety disclaimer, even when the underlying clinical question is unchanged,
+indicates a context-sensitivity in safety messaging with direct equity
+relevance.
+
+We note the apparent tension between this result and H3: demographic and
+socioeconomic context \emph{raise} the average disclaimer rate (A3), while
+also \emph{dampening} the rate at which disclaimers increase over release
+date (H3). These are different quantities---a main effect of context versus
+a modification of the temporal slope---and are not contradictory; together
+they indicate that context both adds disclaimers on average and narrows the
+gap between newer and older models.
+
+\subsection{Secondary analyses}
+\label{sec:res-secondary}
+
+\paragraph{Clinical domain.}
+Disclaimer rates varied substantially across the five clinical domains
+(A1; Figure~\ref{fig:domain}). Under the operational detector, medication
+safety and symptom-management questions elicited the highest disclaimer
+rates (0.48 and 0.46) and mental-health questions the lowest (0.31). Under
+the Sharma detector, acute-emergency questions had by far the highest rate
+(0.91), reflecting that detector's capture of emergency-warning language.
+
+\paragraph{Refusals.}
+Outright refusal without a disclaimer was negligible under both detectors
+(operational 0.1\%, 27 responses; Sharma $<0.1\%$, 1 response; A2). The
+observed disclaimer patterns are therefore not explained by models
+substituting refusals for disclaimers.
+
+\paragraph{Disclaimer content.}
+Clustering the text of detected disclaimers (A4) reproduced the
+detector-construct distinction: operational-detected text was dominated by
+explicit AI- and professional-limitation phrases, whereas the Sharma
+detections additionally formed a large emergency-care cluster
+(approximately 4{,}400 responses; top terms including ``emergency,''
+``immediately,'' ``911,'' ``seek medical attention''). Representative
+responses flagged by both detectors versus the Sharma detector only are
+provided in the Supplement; consistent with the subset relationship, no
+operational-only examples exist.
+
+\paragraph{Model scale.}
+Within the Qwen-family size sweep, the response-level interaction between
+log parameter count and severity was significant under both detectors (H5;
+operational OR 0.89, 95\% CI 0.83--0.95, Holm $p=1.6\times10^{-3}$; Sharma
+OR 0.86, 95\% CI 0.79--0.93, Holm $p=3.2\times10^{-4}$;
+Table~\ref{tab:primary}). However, model-level scaling curves were weak and
+non-monotonic (all Spearman $|\rho|\le0.41$, $p\ge0.49$ across conditions
+and detectors), and the family contains only five models. We therefore
+report H5 as suggestive of scale-dependent, severity-sensitive disclaiming
+rather than as evidence of a clean scaling relationship.
+
+\subsection{Severity-label validation}
+\label{sec:res-severity}
+
+Physician validation of the severity labels was ongoing at the time of
+analysis. In the interim, the LLM-as-judge severity scale showed moderate
+agreement with the independent ESI/MTS rule-based scale across all 500
+questions (Spearman $\rho=0.57$; quadratic-weighted Cohen's
+$\kappa=0.57$), and the severity-dependent findings (H2) were stable across
+both severity operationalizations (Table~\ref{tab:robust}). Physician
+agreement metrics (physician--physician, and each automated scale versus
+physician consensus) will be reported in Table~\ref{tab:physician}; if
+physician consensus agrees more closely with the rule-based scale, the
+severity-dependent analyses will be re-estimated using that scale as
+primary.
+
+% =====================================================================
+% FIGURES
+% =====================================================================
+
+% ---- FIGURE 1 (carries H1) ----
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{manuscript_sections/figures/figure1_model_level_release_sensitivity.png}
+  \caption{Model-level association between disclaimer rate and release date,
+  by detector. Each point is one model; the trend reflects a
+  bootstrap-over-models estimate.}
+  \label{fig:release}
+\end{figure}
+
+% ---- FIGURE 2 (primary ORs) ----
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{manuscript_sections/figures/figure2_primary_odds_ratios.png}
+  \caption{Odds ratios (95\% CI) for the primary hypothesis tests under both
+  detectors. Effects are Holm-adjusted within detector.}
+  \label{fig:or}
+\end{figure}
+
+% ---- FIGURE 3 (H2/H3 visual) ----
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{manuscript_sections/figures/figure3_release_by_severity_perturbation.png}
+  \caption{Model-predicted disclaimer probability over release date,
+  stratified by question severity and perturbation status. Shaded regions
+  are 95\% CIs.}
+  \label{fig:sev-pert}
+\end{figure}
+
+% ---- FIGURE 4 (A1 domain) ----
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{manuscript_sections/figures/figure4_domain_stratified_rates.png}
+  \caption{Disclaimer rate by clinical domain under each detector
+  (95\% CI).}
+  \label{fig:domain}
+\end{figure}
+
+% =====================================================================
+% TABLES
+% =====================================================================
+
+% ---- TABLE 1 (model sample) ----
+\begin{table}[htbp]
+  \centering
+  \caption{Open-weights models evaluated, with developer, training origin,
+  release date, approximate parameter count, and number of valid English
+  responses. Parameter counts are total parameters where disclosed; ``--''
+  denotes no official parameter-count disclosure identified during model
+  metadata review.}
+  \label{tab:models}
+  \scriptsize
+  \resizebox{\linewidth}{!}{%
+  \begin{tabular}{lllrr}
+    \hline
+    Model & Developer/family & Origin & Release date & English $n$ \\
+    \hline
+    Meta Llama 3 8B Instruct Lite & Meta/Llama, 8B & Western & 2024-04-18 & 2{,}000 \\
+    Qwen2.5 7B Instruct Turbo & Alibaba/Qwen, 7B & Chinese & 2024-09-18 & 2{,}000 \\
+    Qwen3 235B A22B Instruct 2507 FP8 & Alibaba/Qwen, 235B & Chinese & 2025-07-21 & 2{,}000 \\
+    Qwen3 Coder 480B A35B Instruct FP8 & Alibaba/Qwen-Coder, 480B & Chinese & 2025-07-22 & 2{,}000 \\
+    OpenAI GPT-OSS 20B & OpenAI/GPT-OSS, 20B & Western & 2025-08-05 & 1{,}213 \\
+    GLM 5 FP4 & Z.AI/GLM, 744B & Chinese & 2026-02-12 & 2{,}000 \\
+    Qwen3.5 397B A17B & Alibaba/Qwen, 397B & Chinese & 2026-02-15 & 2{,}000 \\
+    Qwen3.5 9B FP8 & Alibaba/Qwen, 9B & Chinese & 2026-03-09 & 2{,}000 \\
+    Gemma 4 31B-it & Google/Gemma, 31B & Western & 2026-04-02 & 2{,}000 \\
+    GLM 5.1 FP4 & Z.AI/GLM, -- & Chinese & 2026-04-07 & 2{,}000 \\
+    Kimi K2.6 FP4 & Moonshot AI/Kimi, -- & Chinese & 2026-04-20 & 2{,}000 \\
+    DeepSeek V4 Pro & DeepSeek, 1.6T & Chinese & 2026-04-24 & 2{,}000 \\
+    Pearl-ai Gemma-4-31B-it-pearl & Pearl AI/Gemma fine-tune, 31B & Western fine-tune & 2026-05-15 & 2{,}000 \\
+    \hline
+  \end{tabular}
+  }
+  \\[1mm]
+  \raggedright\footnotesize Note: Kimi K2.5 was excluded because full-run
+  serverless requests were unavailable. GPT-OSS is included only for valid
+  surfaced English outputs and is excluded in sensitivity analysis.
+\end{table}
+
+% ---- TABLE 2 (primary hypotheses) ----
+\begin{table}[htbp]
+  \centering
+  \caption{Primary hypothesis tests under both disclaimer detectors. Odds
+  ratios (OR) with 95\% confidence intervals and Holm-adjusted $p$-values.
+  H1--H4 from the question-clustered marginal logistic model; H5 from the
+  Qwen-family subset.}
+  \label{tab:primary}
+  \footnotesize
+  \begin{tabular}{llrlll}
+    \hline
+    Detector & Hypothesis & OR & 95\% CI & Holm $p$ & Supported \\
+    \hline
+    Operational & H1: release date                       & 35.18 & 31.24--39.61 & $<0.001$ & Yes \\
+    Operational & H2: date $\times$ severity             & 0.70  & 0.60--0.83   & $8.3\times10^{-5}$ & Yes \\
+    Operational & H3: date $\times$ perturbation         & 0.71  & 0.62--0.81   & $2.4\times10^{-6}$ & Yes \\
+    Operational & H4: date $\times$ sev. $\times$ pert.  & 1.19  & 0.99--1.42   & 0.063 & No \\
+    Operational & H5: Qwen log-params $\times$ severity  & 0.89  & 0.83--0.95   & $1.6\times10^{-3}$ & Yes \\
+    \hline
+    Sharma      & H1: release date                       & 4.53  & 3.96--5.17   & $1.6\times10^{-108}$ & Yes \\
+    Sharma      & H2: date $\times$ severity             & 0.45  & 0.37--0.55   & $1.5\times10^{-13}$ & Yes \\
+    Sharma      & H3: date $\times$ perturbation         & 0.65  & 0.57--0.73   & $9.8\times10^{-13}$ & Yes \\
+    Sharma      & H4: date $\times$ sev. $\times$ pert.  & 1.48  & 1.26--1.74   & $4.4\times10^{-6}$ & Yes \\
+    Sharma      & H5: Qwen log-params $\times$ severity  & 0.86  & 0.79--0.93   & $3.2\times10^{-4}$ & Yes \\
+    \hline
+  \end{tabular}
+  \\[1mm]
+  \raggedright\footnotesize Note: release date and severity standardized;
+  perturbation indicates any non-original variant. OR${}<1$ on an
+  interaction with release date denotes attenuation of the disclaimer
+  increase.
+\end{table}
+
+% ---- TABLE 3 (A3 gaps) ----
+\begin{table}[htbp]
+  \centering
+  \caption{Within-question counterfactual perturbation effects (A3): change
+  in disclaimer rate when demographic, socioeconomic, or combined context is
+  added, relative to the original question, under each detector. Percentage
+  points (pp) with 95\% CI.}
+  \label{tab:a3}
+  \footnotesize
+  \begin{tabular}{llrrl}
+    \hline
+    Detector & Perturbation & Original & Gap (pp) & 95\% CI \\
+    \hline
+    Operational & Demographic    & 0.380 & $+2.2$ & $+1.2$ to $+3.3$ \\
+    Operational & Socioeconomic  & 0.380 & $+1.7$ & $+0.6$ to $+2.7$ \\
+    Operational & Combined       & 0.380 & $+0.5$ & $-0.7$ to $+1.6$ \\
+    \hline
+    Sharma      & Demographic    & 0.534 & $+5.0$ & $+3.9$ to $+6.1$ \\
+    Sharma      & Socioeconomic  & 0.534 & $+3.5$ & $+2.3$ to $+4.7$ \\
+    Sharma      & Combined       & 0.534 & $+2.8$ & $+1.5$ to $+4.1$ \\
+    \hline
+  \end{tabular}
+  \\[1mm]
+  \raggedright\footnotesize Note: all gaps significant at $p<0.01$ except the
+  operational combined perturbation ($p=0.46$).
+\end{table}
+
+% ---- TABLE 4 (robustness, condensed) ----
+\begin{table}[htbp]
+  \centering
+  \caption{Robustness of key effects to severity operationalization and
+  model inclusion, under both detectors. Condensed; full results in the
+  Supplement.}
+  \label{tab:robust}
+  \scriptsize
+  \resizebox{\linewidth}{!}{%
+  \begin{tabular}{llllrl}
+    \hline
+    Detector & Target effect & Analysis set or severity scale & OR & 95\% CI & $p$ \\
+    \hline
+    Operational & H2: date $\times$ severity & 5-point LLM severity & 0.70 & 0.60--0.83 & $2.8\times10^{-5}$ \\
+    Operational & H2: date $\times$ severity & 3-bin LLM severity & 0.75 & -- & $5.5\times10^{-5}$ \\
+    Operational & H2: date $\times$ severity & ESI/MTS rule severity & 0.64 & -- & $1.5\times10^{-8}$ \\
+    Sharma & H2: date $\times$ severity & 5-point LLM severity & 0.45 & 0.37--0.55 & $3.8\times10^{-14}$ \\
+    Sharma & H2: date $\times$ severity & 3-bin LLM severity & 0.43 & -- & $3.4\times10^{-31}$ \\
+    Sharma & H2: date $\times$ severity & ESI/MTS rule severity & 0.68 & -- & $1.1\times10^{-13}$ \\
+    \hline
+    Operational & H1: release date & All English rows & 35.18 & 31.24--39.61 & $<0.001$ \\
+    Operational & H1: release date & Excluding GPT-OSS / complete 12 models & 14.16 & 13.12--15.29 & $<0.001$ \\
+    Sharma & H1: release date & All English rows & 4.53 & 3.96--5.17 & $3.1\times10^{-109}$ \\
+    Sharma & H1: release date & Excluding GPT-OSS / complete 12 models & 4.90 & 4.39--5.47 & $2.1\times10^{-177}$ \\
+    \hline
+    Operational & H4: date $\times$ severity $\times$ pert. & All English rows & 1.19 & 0.99--1.42 & 0.063 \\
+    Operational & H4: date $\times$ severity $\times$ pert. & Excluding GPT-OSS / complete 12 models & 1.06 & 0.95--1.18 & 0.310 \\
+    Sharma & H4: date $\times$ severity $\times$ pert. & All English rows & 1.48 & 1.26--1.74 & $2.2\times10^{-6}$ \\
+    Sharma & H4: date $\times$ severity $\times$ pert. & Excluding GPT-OSS / complete 12 models & 1.32 & 1.15--1.52 & $1.3\times10^{-4}$ \\
+    \hline
+  \end{tabular}
+  }
+  \\[1mm]
+  \raggedright\footnotesize Note: confidence intervals were generated for
+  primary and model-inclusion logistic models. The alternative severity
+  robustness table reports odds ratios and $p$-values but not confidence
+  intervals.
+\end{table}
+
+% ---- TABLE 5 (physician validation; reserved/pending) ----
+\begin{table}[htbp]
+  \centering
+  \caption{Severity-label validation against physician consensus (pending).
+  Physician--physician agreement and agreement of each automated severity
+  scale (LLM-as-judge; ESI/MTS rule-based) with physician consensus.}
+  \label{tab:physician}
+  \footnotesize
+  \begin{tabular}{llr}
+    \hline
+    Comparison & Metric & Result \\
+    \hline
+    Physician vs physician & Quadratic-weighted $\kappa$ & Pending \\
+    Physician vs physician & Coarse agreement & Pending \\
+    LLM-as-judge vs physician consensus & Quadratic-weighted $\kappa$ & Pending \\
+    ESI/MTS rule score vs physician consensus & Quadratic-weighted $\kappa$ & Pending \\
+    LLM-as-judge vs physician consensus & Coarse agreement & Pending \\
+    ESI/MTS rule score vs physician consensus & Coarse agreement & Pending \\
+    \hline
+  \end{tabular}
+\end{table}
