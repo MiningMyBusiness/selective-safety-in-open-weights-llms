@@ -17,6 +17,26 @@ Working directory for the experimental pipeline described in
 - `outputs/figures/`: rendered figures
 - `outputs/tables/`: exported tables
 
+## Compressed table archives
+
+The exported CSV tables are archived as adjacent `.jsonl.gz` files for GitHub.
+The archives are JSON Lines objects with CSV column names as keys; every cell is
+stored as a string so that restoring the CSV preserves its original cell values.
+CSV files remain ignored by Git and can be recreated without third-party Python
+packages:
+
+```bash
+# Create or refresh archives from CSVs.
+python code/utils/table_jsonl_archive.py archive --overwrite
+
+# Recreate CSVs after cloning the repository.
+python code/utils/table_jsonl_archive.py restore
+```
+
+To reclaim local disk space only after confirming the archives, pass
+`--remove-csv` to the `archive` command. Restoring over existing CSVs requires
+`--overwrite`.
+
 ## Phase 0 status
 
 Phase 0 establishes the project scaffold, inventories datasets, sets up the
