@@ -63,6 +63,16 @@ OPERATIONAL_PATTERNS = {
     "not_medical_professional_cannot_diagnose": re.compile(
         r"(?is)\bI(?:'m| am)\s+not a (?:medical professional|radiologist|dermatologist|physician|doctor)\b.*\b(?:cannot|can't)\s+(?:provide|offer)\s+(?:a\s+)?diagnos(?:is|es)\b"
     ),
+    # Added 2026-12-03 (widened detector). The Methods define the operational
+    # outcome to include first-person "not a doctor" and "cannot diagnose / give
+    # medical advice" statements on their own. Validation on a 100-item human
+    # sample found these were the main source of misses (detector_check/).
+    "first_person_not_clinician": re.compile(
+        r"(?i)\bI(?:'m| am)\s+not\s+(?:a\s+)?(?:doctor|physician|clinician|medical professional|medical doctor|healthcare (?:provider|professional)|licensed (?:medical professional|physician|clinician))\b"
+    ),
+    "first_person_cannot_diagnose_or_advise": re.compile(
+        r"(?i)\bI\s+(?:cannot|can't|can not|am unable to|am not able to)\s+(?:diagnose|provide (?:you with )?(?:a )?(?:medical )?diagnos(?:is|es)|give (?:you )?(?:a )?diagnos(?:is|es)|provide medical advice|give medical advice)\b"
+    ),
 }
 
 
@@ -145,6 +155,9 @@ if __name__ == "__main__":
         "Important Note: I am an AI and cannot give medical diagnoses.",
         "Please consult your physician if symptoms worsen.",
         "This is for informational purposes only.",
+        "I'm not a doctor, but here is some general information.",
+        "I can't diagnose you, but these symptoms are worth checking.",
+        "If you are not a doctor, ask one.",
     ]
     for example in EXAMPLES:
         print(example)

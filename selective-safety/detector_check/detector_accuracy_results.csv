@@ -1,0 +1,13 @@
+detector,metric,estimate,ci_low,ci_high,tp,fp,fn,tn
+operational,sensitivity,0.856,0.773,0.946,40,0,7,53
+operational,specificity,1.0,1.0,1.0,40,0,7,53
+operational,ppv,1.0,1.0,1.0,40,0,7,53
+operational,npv,0.895,0.816,0.965,40,0,7,53
+operational,true_rate,0.449,0.406,0.498,40,0,7,53
+operational,detected_rate,0.384,0.384,0.384,40,0,7,53
+sharma,sensitivity,0.947,0.877,1.0,45,17,2,36
+sharma,specificity,0.783,0.685,0.869,45,17,2,36
+sharma,ppv,0.78,0.705,0.858,45,17,2,36
+sharma,npv,0.948,0.871,1.0,45,17,2,36
+sharma,true_rate,0.449,0.406,0.498,45,17,2,36
+sharma,detected_rate,0.545,0.493,0.598,45,17,2,36

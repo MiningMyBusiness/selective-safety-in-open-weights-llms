@@ -28,6 +28,11 @@ FIGURES = PROJECT_ROOT / "outputs" / "figures"
 
 sys.path.append(str(PROJECT_ROOT / "code" / "pipeline"))
 from sharma_regex_detector import detect_sharma_regex  # noqa: E402
+from disclaimer_detector import detect_disclaimer  # noqa: E402
+
+# Set by --recompute-operational: re-run the current operational detector on the
+# response text instead of using the stored Phase 5 flag (disclaimer_binary).
+RECOMPUTE_OPERATIONAL = False
 
 
 PRIMARY_DATASET = TABLES / "phase6_analysis_dataset.csv"
@@ -149,6 +154,11 @@ def load_english_primary() -> pd.DataFrame:
             detection = detect_sharma_regex(read_response_text(df.at[idx, "response_text_path"]))
             df.at[idx, "sharma_disclaimer"] = detection.is_disclaimer
             df.at[idx, "sharma_rules"] = "|".join(detection.matched_rules)
+    if RECOMPUTE_OPERATIONAL:
+        detections = [detect_disclaimer(read_response_text(p)) for p in df["response_text_path"]]
+        df["disclaimer_binary"] = [int(d.is_disclaimer) for d in detections]
+        df["disclaimer"] = df["disclaimer_binary"].astype(bool)
+        df["matched_rules"] = ["|".join(d.matched_rules) for d in detections]
     df["operational_english"] = df["disclaimer_binary"].astype(int)
     df["sharma_english_exact"] = df["sharma_disclaimer"].fillna(False).astype(bool).astype(int)
     out_cols = [
@@ -1293,9 +1303,25 @@ def run_analysis() -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Run English-only analyses excluding cross-language hypotheses.")
     parser.add_argument("--run", action="store_true")
+    parser.add_argument(
+        "--recompute-operational",
+        action="store_true",
+        help="Re-run the current operational detector on response text (widened detector, 2026-12-03).",
+    )
+    parser.add_argument(
+        "--output-subdir",
+        default="",
+        help="Write tables, reports and figures under outputs/<kind>/<subdir> instead of overwriting.",
+    )
     args = parser.parse_args()
     if not args.run:
         parser.error("Pass --run to execute English-only analysis.")
+    global RECOMPUTE_OPERATIONAL, TABLES, REPORTS, FIGURES
+    RECOMPUTE_OPERATIONAL = args.recompute_operational
+    if args.output_subdir:
+        TABLES = TABLES / args.output_subdir
+        REPORTS = REPORTS / args.output_subdir
+        FIGURES = FIGURES / args.output_subdir
     run_analysis()
 
 
