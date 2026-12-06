@@ -1,0 +1,32 @@
+% =====================================================================
+% Conclusion --- drafted 2026-12-04 to match the revised Results and
+% Discussion (model-level inference; no hypothesis survives Holm under
+% the primary detector).
+% =====================================================================
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+In 13 open-weights LLMs answering 500 patient questions in English,
+explicit medical disclaimers at the start of an answer were more common
+in the models released in 2026 than in earlier models, the opposite of
+the decline reported for proprietary models~\cite{sharma2025declining}.
+Because this rests on 13 models from seven lineages and did not survive
+correction for multiple hypotheses, we read it as a difference between
+model generations in this sample rather than an established trend. The
+models differed widely, from almost never to almost always disclaiming,
+and adding a patient's demographic details to an unchanged question made
+disclaimers about 5 percentage points more likely, with a similar but
+less consistent increase for socioeconomic details. We found no robust evidence that newer models withdraw
+disclaimers selectively for severe, context-loaded questions. For
+emergencies, explicit ``I am not a doctor'' statements gave way to
+advice to seek urgent care, so disclaimer counts alone say little about
+safety.
+
+Deployers of patient-facing tools built on open-weights models should
+test the specific model they use, with realistic patient phrasing, and
+should not assume that its safety messaging is consistent across
+patients. Researchers comparing model generations should treat the
+model as the unit of analysis, validate their outcome measures on the
+responses they study, and assess whether the content of medical advice,
+not only its framing, changes with who is asking.

@@ -1,0 +1,22 @@
+% Included after the main results tables. One supplementary figure.
+\clearpage
+\section*{Supplementary figure}
+\begin{figure}[p]
+  \renewcommand{\thefigure}{S1}
+  \centering
+  \includegraphics[width=\linewidth]{manuscript_sections/figures/figureS1_severity_by_model.pdf}
+  \caption{Observed disclaimer rates by model, question severity, and
+  prompt group. Models are ordered by release date as in
+  Figure~\ref{fig:release}. Columns group LLM severity scores 1--2
+  (informational), 3 (advisory), and 4--5 (emergent), with original prompts
+  (O) and pooled demographic, socioeconomic, and combined prompts (P)
+  within each group. Cells show whole-number percentages of valid responses
+  in the corresponding model--severity--prompt subgroup, using one common
+  0--100\% color scale across detectors. Displayed 0 and 100 values may
+  reflect rounding. These are descriptive subgroup rates, not fitted
+  probabilities, paired effect estimates, or longitudinal trajectories;
+  GPT-OSS has incomplete response coverage. Subgroup counts and unrounded
+  rates are retained in the figure-source table.}
+  \label{fig:sev-pert}
+\end{figure}
+\clearpage

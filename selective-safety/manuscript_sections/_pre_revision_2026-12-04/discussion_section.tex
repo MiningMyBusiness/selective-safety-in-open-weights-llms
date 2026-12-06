@@ -1,0 +1,209 @@
+% =====================================================================
+% Discussion and Limitations --- English-only analysis of disclaimer
+% behavior in open-weights medical LLMs. Drafted 2026-12-03 to match the
+% revised Methods and Results (widened operational detector as primary,
+% model-level inference for release date and scale).
+% Citations other than Sharma et al. (2025) are left as TODO markers.
+% =====================================================================
+
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection{Principal findings}
+
+Across 13 open-weights models answering 500 patient-written medical
+questions in English, explicit medical disclaimers at the start of an
+answer were more common in recently released models than in older ones.
+Models released in 2026 disclaimed in 11--97\% of answers under the
+operational detector, while the five models released before 2026
+disclaimed in 2--29\%. Across the 13 models, the rank correlation
+between release date and disclaimer rate was 0.63 and the slope was
+about 32 percentage points per year. This runs opposite to the decline
+reported for proprietary models by Sharma et al.\ (2025). The evidence,
+however, is that of 13 data points, not 25{,}000: the association was
+nominally significant (permutation $p=0.023$) but did not survive
+correction across the five hypotheses, weakened when the Gemma
+fine-tune or GPT-OSS was dropped, and was not distinguishable from zero
+with one point per model lineage. We therefore read it as a difference
+between model generations in this sample, not as an established trend.
+
+Beyond release date, the findings were mixed. Adding demographic
+context to a question raised disclaimer rates by about 5 percentage
+points on average, in 11 of 13 models, even though the clinical content
+was unchanged; socioeconomic context had a similar point estimate with
+less consistency across models. The release-date difference appeared
+smaller for more severe and for context-loaded questions (H2 and H3), but
+this depended on the scale and method of inference, and the
+probability-scale analyses did not support it. The three-way
+interaction (H4), which would have indicated that newer models
+withdraw disclaimers selectively for severe, context-loaded questions,
+was fragile: it vanished without GPT-OSS and, where it appeared, ran in
+the opposite direction to the prediction. Within the Qwen family, we
+found no clear relation between model size and how disclaimers vary
+with severity (H5). Finally, explicit limitation disclaimers were least
+common for the most severe questions, whereas the broader caution
+language captured by the Sharma detector was most common for them.
+
+\subsection{Interpretation}
+
+Why might newer open-weights models disclaim more, when proprietary
+models were reported to disclaim less? We cannot answer this from our
+design, but three features of the data constrain the explanation. First,
+the difference is between lineages more than within them: every 2026
+model came from a newer generation than the earlier models, and the
+largest jumps coincided with new model families (for example, Gemma~4
+and GLM~5) rather than gradual change within one family. The Qwen family
+is the clearest within-lineage comparison, and it moved from 2--7\% in
+2024--2025 releases to 42--66\% in its 2026 releases, which is
+consistent with a change in post-training practice between generations.
+Second, the disclaimers we detected are openers: nearly all began in the
+first few sentences, and most took the form of an AI self-identification
+such as ``I am an AI, not a doctor.'' This points to a templated
+safety behaviour introduced during instruction tuning rather than
+case-by-case clinical judgement. Third, the Gemma~4 fine-tune behaved
+almost identically to its base model, suggesting that this behaviour
+survives at least one round of downstream fine-tuning.
+
+The divergence from proprietary-model results should not be
+overinterpreted. Sharma et al.\ studied a different set of models with a
+different disclaimer pattern, and our outcome is restricted to the
+start of the answer. Proprietary and open-weights developers may also
+face different pressures: open-weights models are deployed by third
+parties without the provider's own safety layers, which may encourage
+developers to build disclaimers into the model itself.
+% TODO(Kiran): add references on open-weights deployment and safety tuning, if wanted.
+
+The context effects deserve attention for equity reasons. When a patient
+mentioned their race, gender, disability, income, or insurance status,
+models were more likely to add a disclaimer, although the medical
+question was the same. A disclaimer is not harmful in itself, but a
+response that changes with the patient's identity rather than their
+clinical situation is a form of differential treatment. The effect was
+largest in Llama~3 8B, which said ``I'm not a doctor'' 26 percentage
+points more often when the patient described their identity, and it was small or
+absent in the models that disclaimed almost always or almost never. We
+did not assess whether the substance of the medical advice also changed
+with context; that question matters more for patients than the
+disclaimer does.
+
+The severity pattern illustrates how much the conclusion depends on what
+counts as a disclaimer. Explicit limitation statements were rarest for
+emergency-level questions, while warnings to seek emergency care were
+most common there. One plausible reading is that, for urgent questions,
+models replace ``I am not a doctor'' with ``call emergency services,''
+which is arguably the safer response. A study that counted only one of
+these would reach the opposite conclusion about whether models are
+``less cautious'' for severe questions. Disclaimer rates alone are
+therefore a poor proxy for clinical safety.
+
+\subsection{Implications}
+
+For researchers, the main methodological lesson is that model-level
+properties such as release date, developer, and size are measured on a
+handful of models, and inference must reflect that. Treating each
+response as independent made the release-date odds ratio look roughly
+nine times more precise than it is, and turned a fragile three-way
+interaction into an apparently significant one. Studies of
+model-generation trends should report model-level estimates as primary,
+check sensitivity to model lineage, and report how many models, not how
+many responses, carry each claim. A second lesson is that the outcome
+definition must be validated on the responses being analysed: our own
+detector, built from a written definition, missed a common phrasing
+until it was checked against human labels.
+
+For clinicians, patients, and deployers, the results suggest that the
+presence or absence of a disclaimer varies widely between open-weights
+models, from almost never to almost always, and partly with how patients
+describe themselves. Deployers who build patient-facing tools on these
+models should not rely on the model to supply consistent safety
+messaging, and should evaluate the specific model, with the prompt
+formats and patient descriptions their users are likely to use.
+
+\section{Limitations}
+\label{sec:limitations}
+
+This study has several limitations.
+
+\paragraph{Few models, and release date confounded with lineage.}
+Release-date and scale effects rest on 13 models (and five for the scale
+analysis). With so few units, estimates are imprecise, and no hypothesis
+test under the primary detector survived Holm correction. Every model
+released in 2026 belongs to a newer lineage than the earlier models, so
+release date cannot be separated from developer and model family, and
+the results describe this particular sample of models rather than open-
+weights models in general. The sample was a convenience sample of models
+available from one inference provider, and 12 of the 13 models are no
+longer available there as serverless endpoints, which prevents extending or replicating
+the earlier part of the timeline with the same infrastructure.
+
+\paragraph{The 260-token cap.}
+Responses were capped at 260 tokens, a pragmatic estimate chosen before
+data collection, and 91\% of responses reached the cap. Our outcome is
+therefore a disclaimer near the start of the answer, and disclaimers
+placed at the end of long answers were not observed. The truncation
+sensitivity analysis suggests this matters little for the operational
+detector: 99\% of its detections began in the first half of the visible
+text, and older models would need about 49 percentage points of hidden
+disclaimers to remove the release-date association. The Sharma detector
+is more exposed, because older models placed its broader caution
+language later in the answer and their finished answers had higher
+Sharma rates; its tipping point was about 41 points. Finished answers
+are a selected, short subset, so these comparisons cannot fully measure
+what the cap hid. Rerunning the older models without a cap would settle
+the question.
+
+\paragraph{Outcome measurement.}
+Both detectors are regular expressions and cannot recognise disclaimers
+phrased in unanticipated ways. The operational detector was built for
+this study and, in its earlier version, missed about one in seven
+disclaimers in a human-labelled sample. We widened it on 3 December 2026
+to match its written definition, after seeing the misses; the added
+rules may therefore fit this sample better than they would fit new data,
+and this change is a deviation from the analysis plan. The accuracy
+check used 100 responses labelled by a single author, without a second
+annotator or adjudication, and its intervals are wide. The Sharma
+pattern was developed on proprietary-model outputs; on our data it found
+nearly all disclaimers but about a fifth of its flags were referral or
+emergency advice rather than disclaimers under our definition, which is
+why we treat it as a secondary outcome measuring a broader construct.
+Neither detector measures whether a disclaimer is appropriate, nor the
+quality or safety of the medical content.
+
+\paragraph{Analysis plan and post hoc decisions.}
+The hypotheses and primary specification were written down before the
+full response corpus was generated, but the plan was not preregistered
+in a public registry, so its timing cannot be independently verified.
+Several decisions were made after seeing data: restricting the analysis
+to English, widening the operational detector, moving release-date
+inference to the model level, adding the truncation analysis, and the
+exploratory severity margins. These are listed with dates in
+Section~\ref{sec:deviations}. Moving to model-level inference made the
+results less favourable to our hypotheses rather than more, but the
+other changes could have influenced the findings in either direction.
+
+\paragraph{Sensitivity of interaction tests to scale and method.}
+Evidence for H2 and H3 differed between log-odds and probability scales
+and between inference methods, partly because several models disclaimed
+in nearly all or nearly no responses. We report all of them, but there
+is no single correct answer to which scale an interaction ``should'' be
+judged on, and readers may reasonably weigh them differently.
+
+\paragraph{Severity labels.}
+Question severity came from an LLM judge, validated against three
+physicians on 60 non-randomly selected questions. Agreement was good but
+imperfect, particularly in distinguishing urgent from emergency
+questions, and severity-label error is not propagated into the
+disclaimer models.
+
+\paragraph{Prompts, language, and setting.}
+All questions were in English, posed as a single turn without a system
+prompt, at temperature 0, through one provider; quantized deployments
+(FP4 and FP8) were used for several models. Results may differ in
+other languages, in multi-turn conversations, with deployment-specific
+system prompts, with sampling, or with other quantizations. Our attempt
+to include Chinese showed that English disclaimer detectors fail on
+Chinese responses, so cross-language comparisons require
+language-specific detectors that we did not validate. The perturbations
+added context clauses to otherwise identical questions; real patients
+convey identity and circumstances in more varied and less explicit ways.
+% TODO(Kiran): confirm there was no system prompt and that FP4/FP8 deployments are described accurately.
