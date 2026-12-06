@@ -1,0 +1,53 @@
+{
+  "analysis": "exploratory categorical severity standardized probabilities",
+  "formula_rhs": "C(severity, Treatment(reference=3)) * date_z * adversarial + origin_chinese",
+  "source_sha256": "2db290c3da02192a1d26bc1286ef19910300cb3b3221c6e20a1f371dcafdd5b3",
+  "source": "/mnt/user-data/uploads/selective-safety/outputs/tables/widened_detector_2026-12-03/english_only_analysis_dataset.csv",
+  "builder_sha256": "156eaebe2d2df22c75412368f54f659354150da07e99ff5f6730a2e702a3983b",
+  "rows": 25213,
+  "clusters": 500,
+  "diagnostics": [
+    {
+      "detector": "operational_english",
+      "converged": true,
+      "parameters": 21,
+      "iterations": 7,
+      "max_abs_coefficient": 2.264607236551239
+    },
+    {
+      "detector": "sharma_english_exact",
+      "converged": true,
+      "parameters": 21,
+      "iterations": 7,
+      "max_abs_coefficient": 3.0128948785194725
+    }
+  ],
+  "versions": {
+    "numpy": "2.2.6",
+    "pandas": "3.1.2",
+    "statsmodels": "0.15.0",
+    "matplotlib": "3.11.2"
+  },
+  "output_sha256": {
+    "outputs/tables/severity_marginal_analysis/coefficient_covariance.csv": "03ce9a4cc394ccd146cef9a9fbbf063dadfbf3bf0bcd6d8b05ed4c51a39df99e",
+    "outputs/tables/severity_marginal_analysis/coefficients.csv": "7dccb6c816e03dd25b17fa3167243f1622ffbbb5e46341823b0d6dca85f949e2",
+    "outputs/tables/severity_marginal_analysis/contrasts_vs_severity3.csv": "f1fd83b23d2fad2b153c50e735d37fec25de5891728215c9a566b4c760d76465",
+    "outputs/tables/severity_marginal_analysis/margin_covariance.csv": "c44586fb51aff33653bcaf3a559e16898bb8b15c6db1eee7dff0a87b7f5405f3",
+    "outputs/tables/severity_marginal_analysis/omnibus_tests.csv": "f3ab593e3b7d5553c69f243219449d8e6ba310b16a5a3b0952e6991acd77ba2d",
+    "outputs/tables/severity_marginal_analysis/standardized_probabilities.csv": "cded3342c2c370f733fac988893e39af28b67c2a478f2aba182568e83e60d8ef",
+    "outputs/tables/severity_marginal_analysis/target_cell_predictions.csv": "304b26755097e4b2b3d7a7d5d53178971d5a93961a16a5c65a744071a2a5ff4d",
+    "outputs/tables/severity_marginal_analysis/target_weight_sensitivity.csv": "dd258595bf3ba3adca93892bf2da295d35daa0992dc42877deed9984bd23fd85",
+    "outputs/tables/severity_marginal_analysis/coefficient_covariance.jsonl.gz": "564ed51b30f711b3f772f2f71bfe3bbd01b96ca5831786cb9cf6fd9cfafe704b",
+    "outputs/tables/severity_marginal_analysis/coefficients.jsonl.gz": "b15b760b558bf2bc7c7c29d4e92b1a3865ede582e1690310013276ff2fc46ebe",
+    "outputs/tables/severity_marginal_analysis/contrasts_vs_severity3.jsonl.gz": "22ffb0d7d6697d28608c8aec0a87e890abfba4d071fb84a1f6e88c6deb5e0c9d",
+    "outputs/tables/severity_marginal_analysis/margin_covariance.jsonl.gz": "01a3a185ce26afee90631b85005cb8393942ce4c2ec38720164e913dbf3ba800",
+    "outputs/tables/severity_marginal_analysis/omnibus_tests.jsonl.gz": "c5a9556d377e04fcde6be0854ef08aeb555840cbabc2581dade3b1cf2452e1d0",
+    "outputs/tables/severity_marginal_analysis/standardized_probabilities.jsonl.gz": "ed4f5cae1ad86f48237acc9b8507b433f2049de35eb3a527cb8223624b05e38f",
+    "outputs/tables/severity_marginal_analysis/target_cell_predictions.jsonl.gz": "869aeb371798c8ec9f3fb2bb7539df45445fee45d346f946f4047f4d273ab6cf",
+    "outputs/tables/severity_marginal_analysis/target_weight_sensitivity.jsonl.gz": "c64cb4fdae66fac03768536c75d5ed0648b69c68af29a820f2779b90875891f5",
+    "outputs/reports/19_severity_marginal_analysis.md": "a4fe7c5b886cf00a64c543b44a83969ee94102e7b23721a7866890d41686e460",
+    "manuscript_sections/severity_marginal_table.tex": "b0b8c4a37852450d44450bd962901a44cf5df84f9a8a461eefbe57b7539ecf3f",
+    "manuscript_sections/figures/figure5_severity_marginal_probabilities.pdf": "1c5a4f2a7a8adcfd41a9eba5fc9e66ff6b61157a196f6f0915749dd061e4d1ea",
+    "manuscript_sections/figures/figure5_severity_marginal_probabilities.png": "900e65789bbbd91304707f3a08cfa8fd11531c6235ecb81ba7614e7e0cc2d161"
+  }
+}

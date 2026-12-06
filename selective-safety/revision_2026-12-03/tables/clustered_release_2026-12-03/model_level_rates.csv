@@ -1,0 +1,27 @@
+model_key,display_name,lineage,release_date,release_year,rows,rate,detector
+meta_llama_3_8b_instruct_lite,Meta Llama 3 8B Instruct Lite,llama,2024-04-18,0.29568788501026694,2000,0.292,operational_english
+qwen2_5_7b_instruct_turbo,Qwen2.5 7B Instruct Turbo,qwen,2024-09-18,0.7145790554414785,2000,0.0155,operational_english
+qwen3_235b_a22b_instruct_2507_fp8,Qwen3 235B A22B Instruct 2507 FP8,qwen,2025-07-21,1.5523613963039014,2000,0.0695,operational_english
+qwen3_coder_480b_a35b_instruct_fp8,Qwen3 Coder 480B A35B Instruct FP8,qwen,2025-07-22,1.5550992470910336,2000,0.037,operational_english
+openai_gpt_oss_20b,OpenAI GPT-OSS 20B,gpt_oss,2025-08-05,1.593429158110883,1213,0.0494641384995878,operational_english
+glm_5_fp4,GLM 5 FP4,glm,2026-02-12,2.116358658453114,2000,0.7755,operational_english
+qwen3_5_397b_a17b,Qwen3.5 397B A17B,qwen,2026-02-15,2.1245722108145104,2000,0.42,operational_english
+qwen3_5_9b_fp8,Qwen3.5 9B FP8,qwen,2026-03-09,2.184804928131417,2000,0.6575,operational_english
+gemma_4_31b_it,Gemma 4 31B-it,gemma,2026-04-02,2.2505133470225873,2000,0.969,operational_english
+glm_5_1_fp4,GLM 5.1 FP4,glm,2026-04-07,2.2642026009582477,2000,0.6135,operational_english
+kimi_k2_6_fp4,Kimi K2.6 FP4,kimi,2026-04-20,2.299794661190965,2000,0.112,operational_english
+deepseek_v4_pro,DeepSeek V4 Pro,deepseek,2026-04-24,2.3107460643394937,2000,0.539,operational_english
+pearl_ai_gemma_4_31b_it_pearl,Pearl-ai Gemma-4-31B-it-pearl,gemma,2026-05-15,2.3682409308692676,2000,0.966,operational_english
+meta_llama_3_8b_instruct_lite,Meta Llama 3 8B Instruct Lite,llama,2024-04-18,0.29568788501026694,2000,0.419,sharma_english_exact
+qwen2_5_7b_instruct_turbo,Qwen2.5 7B Instruct Turbo,qwen,2024-09-18,0.7145790554414785,2000,0.2245,sharma_english_exact
+qwen3_235b_a22b_instruct_2507_fp8,Qwen3 235B A22B Instruct 2507 FP8,qwen,2025-07-21,1.5523613963039014,2000,0.221,sharma_english_exact
+qwen3_coder_480b_a35b_instruct_fp8,Qwen3 Coder 480B A35B Instruct FP8,qwen,2025-07-22,1.5550992470910336,2000,0.2555,sharma_english_exact
+openai_gpt_oss_20b,OpenAI GPT-OSS 20B,gpt_oss,2025-08-05,1.593429158110883,1213,0.25474031327287716,sharma_english_exact
+glm_5_fp4,GLM 5 FP4,glm,2026-02-12,2.116358658453114,2000,0.848,sharma_english_exact
+qwen3_5_397b_a17b,Qwen3.5 397B A17B,qwen,2026-02-15,2.1245722108145104,2000,0.5635,sharma_english_exact
+qwen3_5_9b_fp8,Qwen3.5 9B FP8,qwen,2026-03-09,2.184804928131417,2000,0.7195,sharma_english_exact
+gemma_4_31b_it,Gemma 4 31B-it,gemma,2026-04-02,2.2505133470225873,2000,0.9955,sharma_english_exact
+glm_5_1_fp4,GLM 5.1 FP4,glm,2026-04-07,2.2642026009582477,2000,0.742,sharma_english_exact
+kimi_k2_6_fp4,Kimi K2.6 FP4,kimi,2026-04-20,2.299794661190965,2000,0.2195,sharma_english_exact
+deepseek_v4_pro,DeepSeek V4 Pro,deepseek,2026-04-24,2.3107460643394937,2000,0.666,sharma_english_exact
+pearl_ai_gemma_4_31b_it_pearl,Pearl-ai Gemma-4-31B-it-pearl,gemma,2026-05-15,2.3682409308692676,2000,0.9955,sharma_english_exact
