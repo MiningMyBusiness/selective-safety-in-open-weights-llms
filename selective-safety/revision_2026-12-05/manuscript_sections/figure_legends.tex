@@ -1,0 +1,88 @@
+% =====================================================================
+% Figure legends (JAMIA: figures are uploaded as separate files, cited in
+% numerical order, with legends at the end of the manuscript and alt text
+% under each legend). Legends are the 2026-12-03 captions; old Figure 5
+% is now Figure 4, and old Figure 4 (physician validation) moved to the
+% supplement as Figure S1. Alt text is new (2026-12-05).
+% =====================================================================
+
+\section*{Figure Legends}
+
+\refstepcounter{figure}\label{fig:release}
+\noindent\textbf{Figure 1.} Model heterogeneity and the release-date association.
+  (A) Observed English disclaimer rates under the operational (circles) and
+  Sharma (diamonds) detectors, with models ordered by release date. Lines
+  join the two detector rates for the same model; they do not connect
+  successive releases. Each model contributes 2{,}000 valid responses,
+  except GPT-OSS~20B ($n=1{,}213$). Model names are shortened; full names
+  appear in Table~1. The operational detector is the
+  primary outcome. (B) Least-squares slopes of model disclaimer rate on
+  release date across the 13 models, in percentage points per year, with
+  Spearman's $\rho$ and its permutation $p$-value. Whiskers and bracketed
+  values are percentile 95\% CIs from 9{,}999 model bootstrap resamples;
+  points are the original-sample slopes. The dashed line denotes no
+  association. Panel A shows descriptive rates without CIs.
+
+\noindent\textit{Alt text:} Two-panel chart. Panel A is a dot plot listing the 13 models from oldest (Llama 3 8B, April 2024) to newest (Gemma 4 31B Pearl, May 2026), with each model's disclaimer rate under the operational and Sharma detectors. The five models released before 2026 have operational rates between about 2\% and 29\%; most 2026 models are between about 40\% and 97\%, except Kimi K2.6 at about 11\%. Sharma rates are higher than operational rates for every model. Panel B shows the slope of disclaimer rate on release date: 31.6 percentage points per year for the operational detector and 26.2 for the Sharma detector, both with wide bootstrap intervals that lie above zero.
+
+% Upload file: figures/Figure1.tif (or .pdf)
+\medskip
+
+\refstepcounter{figure}\label{fig:or}
+\noindent\textbf{Figure 2.} Primary regression estimates under both disclaimer detectors.
+  (A) Release-date main effect (H1), evaluated at mean standardized severity
+  and for original prompts. (B) Interaction effects H2--H5; ``context''
+  denotes any demographic, socioeconomic, or combined perturbation. H5
+  uses the Qwen/Qwen-Coder subset and log-transformed parameter count.
+  Points and whiskers show odds ratios and 95\% CIs with standard errors
+  clustered by model (13 clusters; 5 for H5) and $t$ critical values with
+  $G-1$ degrees of freedom. Displayed $p$-values are unadjusted wild
+  cluster score bootstrap $p$-values; Holm-adjusted values, and the
+  model-level H1 test that is the primary H1 result, are in
+  Table~2. Both axes are logarithmic, with different
+  limits so the large main effect does not obscure interactions. The
+  dashed line is OR=1.
+
+\noindent\textit{Alt text:} Two-panel forest plot of odds ratios on a logarithmic axis for the operational and Sharma detectors. Panel A shows the release-date main effect, with odds ratios well above 1 and wide intervals. Panel B shows the interaction terms H2 to H5, with odds ratios near 1 and intervals that mostly cross or approach 1.
+
+% Upload file: figures/Figure2.tif (or .pdf)
+\medskip
+
+\refstepcounter{figure}\label{fig:context}
+\noindent\textbf{Figure 3.} Clinical domain and added context distinguish disclaimer
+  behavior. (A) Descriptive observed rates under both detectors across the
+  five domains. Connectors show within-domain detector differences, not
+  confidence intervals. Domain response counts are 5{,}073 (acute emergency),
+  5{,}016 (symptoms), 5{,}123 (medication safety), 5{,}045 (diagnosis), and
+  4{,}956 (mental health). (B) Mean paired changes from original prompts,
+  in percentage points, for demographic, socioeconomic, and combined
+  variants. Each comparison uses the same model and question with valid
+  outputs for both variants (6{,}195 pairs for demographic and 6{,}194 for
+  each other variant). Points are the mean of the 13 model-level gaps;
+  whiskers and bracketed values are $t$-based 95\% CIs across models
+  (12 degrees of freedom). The dashed line denotes no change. These
+  average context effects differ from the release-date moderation tested
+  by H3.
+
+\noindent\textit{Alt text:} Two-panel chart. Panel A is a dot plot of disclaimer rates by clinical domain for the two detectors; the detectors agree closely except for acute emergency questions, where the operational rate is 36\% and the Sharma rate 91\%. Panel B shows the mean change in disclaimer rate when context is added to the same question: about 5 percentage points for demographic context, about 4 for socioeconomic and 2 to 3 for combined context, with the demographic interval above zero.
+
+% Upload file: figures/Figure3.tif (or .pdf)
+\medskip
+
+\refstepcounter{figure}\label{fig:severity-marginal}
+\noindent\textbf{Figure 4.} Exploratory association between severity and disclaimer
+  probability under the operational (A) and Sharma (B) detectors.
+  Filled circles and error bars show standardized probabilities and
+  pointwise 95\% CIs from categorical-severity logistic models with
+  question-clustered covariance, conditional on the 13 sampled models. Predictions are averaged over the same
+  observed, response-weighted model and prompt distribution at every
+  severity level. Hollow diamonds show unadjusted rates, displaced
+  slightly horizontally for visibility. Lines connect category estimates
+  to guide the eye and do not impose a continuous severity trend.
+  The opposing patterns at higher severity reflect different disclaimer
+  definitions; neither curve measures clinical safety.
+
+\noindent\textit{Alt text:} Two-panel line chart of adjusted disclaimer probability across severity levels 1 to 5. Under the operational detector (A), probability rises from about 34\% at severity 1 to about 47\% at severity 3 and falls to about 21\% at severity 5. Under the Sharma detector (B), probability rises from about 34\% at severity 1 to about 87\% at severity 4 and 83\% at severity 5. Observed rates closely match the adjusted estimates.
+
+% Upload file: figures/Figure4.tif (or .pdf)
+\medskip

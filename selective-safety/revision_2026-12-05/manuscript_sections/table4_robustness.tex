@@ -1,0 +1,60 @@
+% Moved out of results_section.tex 2026-12-05 so the table sits where it is first cited (JAMIA).
+% ---- TABLE 4 (sensitivity, condensed) ----
+\begin{table}[!htbp]
+  \centering
+  \caption{Sensitivity of the hypothesis tests to model inclusion, lineage,
+  inference method, measurement scale, and severity scale.}
+  \label{tab:robust}
+  \scriptsize
+  \resizebox{\linewidth}{!}{%
+  \begin{tabular}{lllll}
+    \hline
+    Target & Analysis & Operational & Sharma & Statistic \\
+    \hline
+    \multicolumn{5}{l}{\textit{A. H1 across models}} \\
+    H1 & All 13 models & 0.63 ($p=0.023$); 31.6 (2.6 to 60.6) & 0.50 ($p=0.089$); 26.2 (1.6 to 50.9) & $\rho$ (perm.\ $p$); slope pp/yr (95\% CI) \\
+    H1 & Without Pearl-ai Gemma & 0.56 ($p=0.063$); 27.1 ($-2.1$ to 56.3) & 0.37 ($p=0.24$); 22.5 ($-2.5$ to 47.6) & same \\
+    H1 & Without GPT-OSS 20B & 0.58 ($p=0.053$); 30.2 (0.8 to 59.5) & 0.46 ($p=0.13$); 25.1 ($-0.1$ to 50.4) & same \\
+    H1 & One point per lineage (7) & 0.50 ($p=0.27$); 18.2 ($-29.5$ to 66.0) & 0.39 ($p=0.39$); 15.4 ($-26.4$ to 57.2) & same \\
+    H1 & Lineage random intercept & 31.6 (9.1 to 54.0) & 26.1 (7.9 to 44.3) & slope pp/yr (95\% CI) \\
+    \hline
+    \multicolumn{5}{l}{\textit{B. Row-level terms under other methods}} \\
+    H1 & Mixed logistic model & 22.2 (5.9--83.1) & 14.4 (3.8--54.6) & OR (95\% CI) \\
+    H2 & Mixed logistic model & 0.55 (0.40--0.77) & 0.65 (0.48--0.88) & OR (95\% CI) \\
+    H3 & Mixed logistic model & 0.57 (0.49--0.66) & 0.75 (0.58--0.97) & OR (95\% CI) \\
+    H4 & Mixed logistic model & 1.07 (0.92--1.24) & 1.18 (1.04--1.34) & OR (95\% CI) \\
+    H2 & Probability scale, wild cluster bootstrap & $p=0.14$ & $p=0.055$ & $p$ \\
+    H3 & Probability scale, wild cluster bootstrap & $p=0.33$ & $p=0.58$ & $p$ \\
+    H4 & Probability scale, wild cluster bootstrap & $p=0.13$ & $p=0.58$ & $p$ \\
+    H2 & Two-stage, severity slope vs release & $-2.6$ ($-6.4$ to 1.2), $p=0.16$ & $-8.1$ ($-15.6$ to $-0.6$), $p=0.031$ & pp/yr (95\% CI), perm.\ $p$ \\
+    H3 & Two-stage, context effect vs release & $-5.8$ ($-10.2$ to $-1.4$), $p=0.026$ & $-4.2$ ($-10.0$ to 1.7), $p=0.13$ & same \\
+    H3 & Two-stage, without Llama 3 8B & $-1.3$, $p=0.54$ & 0.2, $p=0.96$ & pp/yr, $t$-test $p$ \\
+    H4 & Two-stage, interaction vs release & $-2.3$ ($-4.6$ to 0.05), $p=0.050$ & 0.4 ($-1.3$ to 2.1), $p=0.59$ & pp/yr (95\% CI), perm.\ $p$ \\
+    \hline
+    \multicolumn{5}{l}{\textit{C. Model inclusion (row level, model-clustered)}} \\
+    H1 & Without GPT-OSS 20B & 7.07 (3.30--15.15), $p=0.007$ & 4.90 (2.55--9.40), $p=0.010$ & OR (95\% CI), score bootstrap $p$ \\
+    H2 & Without GPT-OSS 20B & 0.82 (0.71--0.93), $p=0.086$ & 0.51 (0.27--0.97), $p=0.005$ & same \\
+    H3 & Without GPT-OSS 20B & 0.67 (0.59--0.76), $p=0.024$ & 0.73 (0.64--0.85), $p=0.17$ & same \\
+    H4 & Without GPT-OSS 20B & 1.02 (0.95--1.08), $p=0.61$ & 1.32 (1.15--1.52), $p=0.033$ & same \\
+    H1 & Without Pearl-ai Gemma & 6.57 (1.26--34.24), $p=0.010$ & 4.00 (1.71--9.37), $p=0.010$ & same \\
+    \hline
+    \multicolumn{5}{l}{\textit{D. Severity scale (row level, model-clustered)}} \\
+    H2 & 5-point LLM severity & 0.67 (0.40--1.11) & 0.45 (0.20--1.01) & OR (95\% CI) \\
+    H2 & 3-category LLM severity & 0.68 (0.43--1.09) & 0.43 (0.19--0.96) & same \\
+    H2 & ESI/MTS rule severity & 0.68 (0.41--1.12) & 0.68 (0.47--0.99) & same \\
+    H4 & 3-category LLM severity & 1.23 (0.87--1.75) & 1.54 (1.12--2.10) & same \\
+    H4 & ESI/MTS rule severity & 1.23 (0.84--1.81) & 1.20 (1.00--1.45) & same \\
+    \hline
+  \end{tabular}
+  }
+  \\[1mm]
+  \raggedright\footnotesize Note: lineages are Llama, Qwen (including Qwen
+  Coder), GPT-OSS, GLM, Gemma (including Pearl-ai Gemma), Kimi, and
+  DeepSeek. Mixed models have crossed random intercepts for model and
+  question and uncorrelated random slopes by model for severity,
+  perturbation, and their interaction; Sharma fits were singular (a
+  random-effect variance estimated at zero). Two-stage estimates are in
+  percentage points of the within-model effect per year of release date.
+  Wald intervals for the lineage random intercept and mixed models assume
+  more information than 7--13 groups provide.
+\end{table}

@@ -1,0 +1,46 @@
+% =====================================================================
+% Structured abstract (JAMIA Research and Applications: up to 250
+% words; headings Objective, Materials and Methods, Results,
+% Discussion, Conclusion; no references). New 2026-12-05; no abstract
+% existed in earlier revisions. Numbers are copied from the Results.
+% =====================================================================
+
+\section*{Abstract}
+
+\paragraph{Objective}
+To examine whether explicit medical disclaimers from open-weights large
+language models (LLMs) vary with release date, question severity, and
+patient context.
+
+\paragraph{Materials and Methods}
+Thirteen open-weights LLMs released between April 2024 and May 2026
+answered 500 patient-written medical questions in English, each in its
+original form and with demographic, socioeconomic, or combined context
+added (25{,}213 responses). A prespecified detector identified explicit
+limitation disclaimers in the first 260 tokens; a broader published
+pattern was a secondary outcome. Release-date hypotheses were tested
+across models, with model-clustered bootstrap inference and Holm
+correction.
+
+\paragraph{Results}
+Model disclaimer rates ranged from 1.6\% to 96.9\%. Rates were higher in
+more recently released models (Spearman $\rho=0.63$, permutation
+$p=0.023$; 31.6 percentage points per year, 95\% CI 2.6--60.6), but this did
+not survive Holm correction ($p=0.094$) or analysis by model lineage.
+Adding demographic context to an unchanged question raised disclaimer
+rates by 5.4 percentage points (95\% CI 0.9--9.9; 11 of 13 models).
+Evidence that newer models withdraw disclaimers selectively for severe,
+context-loaded questions was not robust. Explicit disclaimers were least
+frequent for emergency-level questions, where advice to seek urgent care
+predominated.
+
+\paragraph{Discussion}
+Unlike the decline reported for proprietary models, newer open-weights
+models in this sample disclaimed more, and disclaimers shifted with how
+patients described themselves. Disclaimer counts depend strongly on
+their definition and say little about safety.
+
+\paragraph{Conclusion}
+Deployers should test the specific open-weights model they use with
+realistic patient phrasing, and model-generation comparisons should treat
+the model as the unit of analysis.

@@ -1,0 +1,48 @@
+% Moved out of results_section.tex 2026-12-05 so the table sits where it is first cited (JAMIA).
+% ---- TABLE 2 (primary hypotheses, model-level inference) ----
+\begin{table}[!htbp]
+  \centering
+  \caption{Hypothesis tests with model-level inference under the primary
+  (operational) and secondary (Sharma) detectors. H1 is tested across the
+  13 model disclaimer rates (Spearman $\rho$ with permutation $p$; slope in
+  percentage points per year with $t$-based 95\% CI). The row-level H1 odds
+  ratio is shown for reference and is not part of the Holm family. Odds
+  ratios (OR) for H1--H5 come from the planned logistic models with
+  standard errors clustered by model and $t$ critical values with $G-1$
+  degrees of freedom; their $p$-values come from a wild cluster score
+  bootstrap (9{,}999 replicates, Webb weights). Holm adjustment is across
+  H1--H5 within each detector.}
+  \label{tab:primary}
+  \footnotesize
+  \resizebox{\linewidth}{!}{%
+  \begin{tabular}{lllrlll}
+    \hline
+    Detector & Hypothesis & Estimate & Value & 95\% CI & $p$ & Holm $p$ \\
+    \hline
+    Operational & H1: release date (13 models) & Spearman $\rho$ & 0.63 & -- & 0.023 & 0.094 \\
+                &                              & Slope, pp/year  & 31.6 & 2.6 to 60.6 & 0.032 & -- \\
+                & H1: release date (row level) & OR & 7.54 & 1.33--42.76 & 0.003 & -- \\
+                & H2: date $\times$ severity   & OR & 0.67 & 0.40--1.11 & 0.035 & 0.094 \\
+                & H3: date $\times$ perturbation & OR & 0.47 & 0.18--1.19 & 0.015 & 0.075 \\
+                & H4: date $\times$ sev. $\times$ pert. & OR & 1.21 & 0.86--1.70 & 0.12 & 0.12 \\
+                & H5: Qwen log-params $\times$ severity & OR & 0.89 & 0.86--0.92 & 0.029 & 0.094 \\
+    \hline
+    Sharma      & H1: release date (13 models) & Spearman $\rho$ & 0.50 & -- & 0.089 & 0.22 \\
+                &                              & Slope, pp/year  & 26.2 & 1.6 to 50.9 & 0.035 & -- \\
+                & H1: release date (row level) & OR & 4.53 & 2.00--10.24 & 0.004 & -- \\
+                & H2: date $\times$ severity   & OR & 0.45 & 0.20--1.01 & 0.003 & 0.013 \\
+                & H3: date $\times$ perturbation & OR & 0.64 & 0.45--0.92 & 0.075 & 0.22 \\
+                & H4: date $\times$ sev. $\times$ pert. & OR & 1.48 & 1.06--2.05 & 0.023 & 0.091 \\
+                & H5: Qwen log-params $\times$ severity & OR & 0.86 & 0.35--2.13 & 0.66 & 0.66 \\
+    \hline
+  \end{tabular}
+  }
+  \\[1mm]
+  \raggedright\footnotesize Note: release date and severity standardized;
+  perturbation indicates any non-original variant. OR${}<1$ on an
+  interaction with release date denotes a smaller release-date increase.
+  The a priori predictions were OR${}<1$ for H2--H4. H5 uses five
+  Qwen-family models, so its model-clustered interval is unreliable.
+  Question-clustered estimates, as in the planned specification,
+  are in Supplementary Table~S3.
+\end{table}

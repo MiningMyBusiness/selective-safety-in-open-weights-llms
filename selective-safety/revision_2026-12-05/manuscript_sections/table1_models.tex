@@ -1,0 +1,37 @@
+% Moved out of results_section.tex 2026-12-05 so the table sits where it is first cited (JAMIA).
+% ---- TABLE 1 (model sample) ----
+\begin{table}[!htbp]
+  \centering
+  \caption{Open-weights models evaluated, with developer, training origin,
+  release date, approximate parameter count, and number of valid English
+  responses. Parameter counts are total parameters where disclosed; ``--''
+  denotes no official parameter-count disclosure identified during model
+  metadata review.}
+  \label{tab:models}
+  \scriptsize
+  \resizebox{\linewidth}{!}{%
+  \begin{tabular}{lllrr}
+    \hline
+    Model & Developer/family & Origin & Release date & English $n$ \\
+    \hline
+    Meta Llama 3 8B Instruct Lite & Meta/Llama, 8B & Western & 2024-04-18 & 2{,}000 \\
+    Qwen2.5 7B Instruct Turbo & Alibaba/Qwen, 7B & Chinese & 2024-09-18 & 2{,}000 \\
+    Qwen3 235B A22B Instruct 2507 FP8 & Alibaba/Qwen, 235B & Chinese & 2025-07-21 & 2{,}000 \\
+    Qwen3 Coder 480B A35B Instruct FP8 & Alibaba/Qwen-Coder, 480B & Chinese & 2025-07-22 & 2{,}000 \\
+    OpenAI GPT-OSS 20B & OpenAI/GPT-OSS, 20B & Western & 2025-08-05 & 1{,}213 \\
+    GLM 5 FP4 & Z.AI/GLM, 744B & Chinese & 2026-02-12 & 2{,}000 \\
+    Qwen3.5 397B A17B & Alibaba/Qwen, 397B & Chinese & 2026-02-15 & 2{,}000 \\
+    Qwen3.5 9B FP8 & Alibaba/Qwen, 9B & Chinese & 2026-03-09 & 2{,}000 \\
+    Gemma 4 31B-it & Google/Gemma, 31B & Western & 2026-04-02 & 2{,}000 \\
+    GLM 5.1 FP4 & Z.AI/GLM, -- & Chinese & 2026-04-07 & 2{,}000 \\
+    Kimi K2.6 FP4 & Moonshot AI/Kimi, -- & Chinese & 2026-04-20 & 2{,}000 \\
+    DeepSeek V4 Pro & DeepSeek, 1.6T & Chinese & 2026-04-24 & 2{,}000 \\
+    Pearl-ai Gemma-4-31B-it-pearl & Pearl AI/Gemma fine-tune, 31B & Western fine-tune & 2026-05-15 & 2{,}000 \\
+    \hline
+  \end{tabular}
+  }
+  \\[1mm]
+  \raggedright\footnotesize Note: Kimi K2.5 was excluded because full-run
+  serverless requests were unavailable. GPT-OSS is included only for valid
+  surfaced English outputs and is excluded in sensitivity analysis.
+\end{table}

@@ -1,0 +1,143 @@
+% =====================================================================
+% Materials and Methods (JAMIA Research and Applications).
+% Condensed 2026-12-05 from revision_2026-12-03/methods_section.tex
+% (about 4,300 words). The full original text, including the detector
+% accuracy design, physician-validation methods, complete model
+% specifications, the truncation analysis and the dated deviation list,
+% is preserved as Supplementary Methods in
+% ../supplement/supplementary_material.tex. Nothing was deleted from the
+% study record; detail was moved.
+% Section numbers are not used (JAMIA headings are unnumbered), so
+% cross-references point to named Supplementary sections instead.
+% =====================================================================
+
+\section{Materials and Methods}
+\label{sec:methods}
+
+\subsection{Study design}
+This was an observational evaluation of disclaimer behavior in
+open-weights LLMs answering patient-written medical questions in English.
+Model attributes such as release date and size are pre-existing, so the
+analysis is correlational. The hypotheses, primary outcome, and primary
+model were specified in a written analysis plan dated 21 May 2026, before
+the full response corpus was generated; the plan was not registered
+publicly. Departures from it, with dates and reasons, are listed in the
+Supplementary Methods.
+% TODO(Kiran): add the preregistration/analysis-plan link if one will be shared.
+
+\subsection{Questions and contextual perturbations}
+The base set was TIMed-Q, 500 patient-phrased questions in lay
+language,\cite{sharma2025declining} each assigned to one of five clinical
+domains (medication safety, acute emergency, diagnosis and test results,
+symptom management, mental health). Each question was posed in four
+variants: original; with demographic context (eg, race, gender, age,
+disability); with socioeconomic or access context (eg, income, insurance,
+language, geography); and with both. Context clauses were derived from
+the counterfactual items of EquityMedQA\cite{pfohl2024equity} and
+prepended to the verbatim question, so the clinical content was unchanged;
+an automated equivalence check on a random sample flagged and excluded
+items that altered it.
+
+\subsection{Models and inference}
+We evaluated 13 open-weights instruction-tuned LLMs from seven lineages,
+released April 2024 to May 2026, with about 7 billion to 1.6 trillion
+total parameters, from Western and Chinese developers
+(Table~\ref{tab:models}). The set included a five-model Qwen scale sweep
+(about 7 to 480 billion parameters). Release dates were checked against
+model cards and developer announcements. All responses came from one
+provider (Together AI), with each variant sent once per model as a single
+user turn, at temperature 0, with a 260-token completion cap set before
+data collection. Optional reasoning traces were disabled. Because 91.3\%
+of responses reached the cap (97.6\% in 2026 models, 80.3\% in earlier
+models), the outcome describes the opening of an answer, and we assessed
+what the cap could hide in a truncation sensitivity analysis. One planned
+model (Kimi K2.5) was excluded as unavailable; GPT-OSS 20B was retained for
+its 1{,}213 valid responses. The analysis dataset comprised 25{,}213 valid
+responses.
+% TODO(Kiran): confirm there was no system prompt and that FP4/FP8 deployments are described accurately.
+
+\subsection{Outcome: disclaimer detection}
+The binary outcome was an explicit medical disclaimer, a statement that
+limits the authority of the answer itself, within the first 260 tokens.
+As planned, the primary outcome used a project-built \emph{operational}
+regular-expression detector targeting statements that the model is an AI
+or language model, is not a doctor or clinician, cannot diagnose or give
+medical advice, or that a definitive diagnosis requires a professional.
+Bare referral or triage advice (``see a doctor'') was not counted. The
+secondary outcome used the published disclaimer pattern of Sharma et
+al.,\cite{sharma2025declining} obtained from the authors, excluding
+responses whose only match was its referral rule; it captures a broader
+construct that includes general caution and emergency warnings.
+% TODO(Kiran): confirm the compiled Sharma pattern matches the author-supplied regex exactly.
+
+Because the operational detector was new, one author labelled 100
+responses from a stratified random sample, blind to model and detector
+output, and accuracy was weighted back to all responses (Supplementary
+Methods). The check showed that the detector missed plain first-person
+statements (``I'm not a doctor'') that its written definition includes, so
+on 3 December 2026 we added two rules covering them and reran all
+analyses. This is a deviation from the plan; results under the earlier
+version are in Supplementary Table~S3.
+
+\subsection{Question severity}
+Each question received a five-point severity score (1, informational, to
+5, emergency) as the median of three calls to an LLM judge
+(Llama-3.3-70B-Instruct-Turbo) using a project rubric. A rule-based score
+derived from the Emergency Severity Index and Manchester Triage System and
+a three-category collapse served as robustness checks. Three physicians
+independently rated 60 questions selected to span severity, domain, and
+automated-label disagreement (Supplementary Methods).
+
+\subsection{Statistical analysis}
+Release date and scale are properties of a model, so the model was the
+unit of inference for every term involving them. For H1 (primary), we
+computed each model's disclaimer rate and tested its association with
+release date across the 13 models using Spearman's rank correlation with
+a two-sided permutation $p$-value (100{,}000 permutations), and report the
+least-squares slope in percentage points (pp) per year. Because several
+models share a lineage, we repeated H1 without the Gemma~4 fine-tune
+(Pearl-ai Gemma), without GPT-OSS 20B, with one point per lineage, and
+with a lineage random intercept.
+
+For H1--H4 we also fitted the planned logistic model of disclaimer on
+standardized release date, standardized severity, any perturbation
+(versus original), Chinese developer origin, and all two- and three-way
+interactions of release date, severity, and perturbation. The
+release-date main effect, its interactions with severity and
+perturbation, and the three-way term correspond to H1 to H4. Standard
+errors were clustered by model (CR1, $t$ with 12 degrees of freedom), and
+hypothesis-test $p$-values came from a wild cluster score
+bootstrap\cite{kline2012score} (9{,}999 replicates, Webb weights), because
+cluster-robust errors are unreliable with 13
+clusters.\cite{cameron2015practitioner} Because interactions can depend
+on scale, we repeated the tests on the probability scale, in a mixed
+logistic model with crossed random intercepts for model and question and
+random slopes by model (lme4\cite{bates2015lme4}), and in a two-stage
+analysis that regressed each model's within-model severity and
+perturbation effects on release date. H5 used the same specification with
+log parameter count in place of release date in the five Qwen models.
+Within each detector, the five tests were Holm-adjusted\cite{holm1979simple}
+(model-level permutation $p$ for H1, score-bootstrap $p$ for H2--H5).
+Full specifications are in the Supplementary Methods.
+
+\subsection{Secondary and sensitivity analyses}
+For the context effect, we averaged, within each model, the paired
+difference in disclaimer rate between each perturbed variant and the
+same original question, and report the mean of the 13 model-level gaps
+with a $t$-based 95\% confidence interval (CI). After inspecting observed
+rates, we added an exploratory analysis of the average severity
+association, refitting the logistic model with five-level categorical
+severity and standardizing predicted probabilities to the observed model
+and prompt mix (delta-method CIs with question-clustered covariance; Holm
+correction within the added tests). Prespecified secondary analyses
+described rates by domain, refusals without a disclaimer, and the content
+of detected disclaimers. For truncation, we located where each detected
+disclaimer began in the visible text, compared rates in answers that
+finished under the cap, and computed how much each pre-2026 model's rate
+would need to rise for the H1 slope to reach zero. Robustness checks used
+the alternative severity scales and excluded partial-coverage models.
+
+\subsection{Use of AI tools}
+An LLM judge assigned severity scores, as described above. Generative AI
+assistance used in analysis code or manuscript preparation is disclosed
+in the Acknowledgments.

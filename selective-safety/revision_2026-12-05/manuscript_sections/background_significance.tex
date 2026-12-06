@@ -1,0 +1,90 @@
+% =====================================================================
+% Background and Significance (JAMIA Research and Applications).
+% Condensed 2026-12-05 from revision_2026-12-04/introduction_section.tex
+% (about 1,000 words) to fit the 4,000-word limit. Citation numbers sit
+% after punctuation, per JAMIA style.
+% =====================================================================
+
+\section{Background and Significance}
+\label{sec:background}
+
+Patients now put medical questions to large language model (LLM)
+chatbots as well as to search engines. In surveys, about one in five
+respondents used LLM chatbots for health information, and some reported
+changing a medication or requesting a referral on the basis of the
+answer.\cite{shahsavar2023intentions,ayoajibola2024adoption,yun2025seeking}
+LLMs exceed passing scores on licensing-style examinations, and clinicians
+often prefer their answers to patient questions to physicians'
+answers,\cite{singhal2023encode,singhal2025expert,ayers2023comparing} but
+that performance does not transfer straightforwardly to patients: members
+of the public who used an LLM identified the relevant condition and course
+of action no more often than controls,\cite{bean2026reliability} and
+physician red-teaming found problematic answers to 22--43\% of patient
+questions.\cite{draelos2026unsafe} Reliability, safety messaging, and bias
+remain among the main unresolved problems.\cite{thirunavukarasu2023llm,busch2025patientcare}
+
+One visible safety behavior is the medical disclaimer: a statement that
+limits the answer's own authority, such as ``I am an AI, not a doctor.''
+Disclaimers are a simple, observable signal of how a model has been
+configured to present medical information, and some regulation now
+requires that people be told when they are interacting with an artificial
+intelligence system.\cite{euaiact2024} The evidence on their prevalence
+diverges. Sharma et al.\ found that disclaimers from proprietary LLMs
+answering 500 patient questions (the TIMed-Q set) fell from 26.3\% in
+models released in 2022 to under 1\% in 2025
+models,\cite{sharma2025declining} whereas Reis et al.\ found that four
+widely used LLMs advised consulting a professional in 97\% of answers,
+more explicitly as urgency rose.\cite{reis2026disclaimers} Safeguards also
+vary between models and over time.\cite{menz2024safeguards} Whether
+disclaimers change what users do is unsettled: they did not change trust
+or advice-taking in several user studies, and labelling advice as AI
+generated can make it seem less worth
+following.\cite{metzger2024calibrated,kiyak2025warnings,denecke2026confident,reis2024believed}
+Disclaimers are therefore neither a guarantee of safety nor costless, but
+they show how developers set a model to present its own authority, and
+that setting can be measured.
+
+Most of this evidence comes from proprietary chat services. Open-weights
+models, whose parameters anyone can download and run, are increasingly
+proposed for health care because they can be deployed locally, inspected,
+and adapted, and recent releases approach proprietary performance on
+clinical tasks.\cite{riedemann2024open,sandmann2025deepseek,nowak2025openweights}
+Their safety properties are distributed differently: they can be run
+without the developer's content filters, their use is hard to monitor,
+system-level safeguards are separate components a deployer may omit, and
+fine-tuning can weaken safety behavior learned in
+post-training.\cite{seger2023opensourcing,kapoor2024open,inan2023llamaguard,qi2024finetuning}
+For a patient-facing tool built on an open-weights model, the model's own
+safety messaging may be the only safety messaging the patient sees. We
+are not aware of a study that has tracked disclaimer behavior across
+generations of open-weights models.
+
+A second question is whether disclaimers are applied uniformly. A model
+might reasonably adapt its caution to the clinical stakes of a
+question;\cite{sharma2025declining,reis2026disclaimers} it should not adapt
+it to who the patient is. LLM outputs change when race, gender, income,
+housing, or other non-clinical details are added to otherwise identical
+clinical scenarios,\cite{omiye2023race,zack2024gpt4bias,omar2025sociodemographic,gourabathina2025medium,omar2025disparities}
+and EquityMedQA provides counterfactual items for surfacing such
+harms.\cite{pfohl2024equity} Disclaimers have not, to our knowledge, been
+examined in this way.
+% TODO(Kiran): confirm the "to our knowledge" novelty claim (carried over from 2026-12-04).
+
+Studying these questions across models raises a methodological problem.
+Release date, developer, and size are properties of a model, so a study of
+13 models has 13 observations of them however many responses each model
+produces, and inference with few clusters needs methods designed for
+it.\cite{cameron2015practitioner} Model behavior can also change between
+versions of a nominally fixed model.\cite{chen2024chatgptbehavior}
+
+\subsection{Objective}
+We evaluated 13 open-weights LLMs released between April 2024 and May
+2026 on the 500 TIMed-Q questions in English, each posed in its original
+form and with demographic, socioeconomic, or combined patient context
+added. Following a written analysis plan, we asked whether disclaimer
+rates were associated with release date (H1); whether that association
+differed by question severity (H2), by added context (H3), or by both
+jointly, which would indicate selective withdrawal of disclaimers (H4);
+and whether, within one model family, scale changed how disclaimers varied
+with severity (H5). We also estimated how much adding patient context
+changed disclaimer rates within each model.
