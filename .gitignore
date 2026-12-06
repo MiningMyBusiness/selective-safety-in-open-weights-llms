@@ -44,3 +44,8 @@ __pycache__/
 selective-safety/data
 selective-safety/outputs
 selective-safety/zenodo_data_package
+
+# Contain TIMed-Q question text (third-party, no license): keep out of the public repo
+selective-safety/detector_check/labelling_items.json
+selective-safety/detector_check/detector_check_labelling_sheet.xlsx
+selective-safety/detector_check/detector_check_second_pass_30.xlsx
