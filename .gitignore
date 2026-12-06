@@ -1,0 +1,46 @@
+# Secrets
+api-key.md
+.env
+.env.*
+!.env.example
+
+# OS / editor
+.DS_Store
+._*
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# R
+.Rhistory
+.RData
+.Rproj.user/
+
+# LaTeX build artifacts
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+*.lof
+*.lot
+*.bcf
+*.run.xml
+*.nav
+*.snm
+*.xdv
+
+# Large data and archives (kept in the Zenodo package / external drive)
+*.tgz
+*.tar
+*.tar.gz
+*.zip
+selective-safety/data
+selective-safety/outputs
+selective-safety/zenodo_data_package
