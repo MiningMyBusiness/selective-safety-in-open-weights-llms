@@ -1,6 +1,6 @@
 # Selective safety: working directory
 
-Code, configuration and manuscript sources for the study. See the [top-level README](../README.md) for an overview and for where the data is.
+Code and configuration for the study. See the [top-level README](../README.md) for an overview and for where the data is.
 
 ## Structure
 
@@ -10,11 +10,10 @@ Code, configuration and manuscript sources for the study. See the [top-level REA
 - `config/`: model metadata, the severity rubric and prompt templates
 - `detector_check/`: human validation of the disclaimer detector
 - `sharma_regex.md`: the secondary disclaimer pattern (Sharma et al., 2025)
-- `revision_2026-12-05/`: the *JAMIA* submission (manuscript, figures, supplement)
-- `revision_2026-12-03/`: tables from the model-level re-analysis
-- `manuscript_sections/`: earlier long-form drafts
 
 Not tracked in git (deposited in the Zenodo data package):
 
 - `data/`: source datasets, processed data and cached model responses
 - `outputs/`: generated tables, reports and figures
+
+Also not tracked: `manuscript_sections/` and `revision_*/`, where the manuscript drafts live and where the figure scripts write their output.

@@ -49,3 +49,7 @@ selective-safety/zenodo_data_package
 selective-safety/detector_check/labelling_items.json
 selective-safety/detector_check/detector_check_labelling_sheet.xlsx
 selective-safety/detector_check/detector_check_second_pass_30.xlsx
+
+# Manuscript drafts and revision packages: kept in history, not in the current tree
+selective-safety/manuscript_sections/
+selective-safety/revision_2026-*/

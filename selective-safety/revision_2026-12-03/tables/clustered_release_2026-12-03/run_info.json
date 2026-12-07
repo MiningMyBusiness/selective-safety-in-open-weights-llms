@@ -1,6 +1,0 @@
-{
-  "seed": 20261203,
-  "n_perm": 100000,
-  "n_boot": 9999,
-  "dataset": "/mnt/user-data/uploads/selective-safety/outputs/tables/widened_detector_2026-12-03/english_only_analysis_dataset.csv"
-}

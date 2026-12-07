@@ -1,6 +1,6 @@
 # Medical disclaimers in open-weights large language models: release date, question severity, and patient context
 
-Code and manuscript sources for the study by Kiran Bhattacharyya, Sankha Banerjee, Kush Nandam, Samina Afreen and Sara Milkes Espinosa. The manuscript has been submitted to *JAMIA* (Research and Applications).
+Code for the study by Kiran Bhattacharyya, Sankha Banerjee, Kush Nandam, Samina Afreen and Sara Milkes Espinosa. The manuscript has been submitted to *JAMIA* (Research and Applications).
 
 ## The study
 
@@ -28,9 +28,6 @@ The study asks whether explicit medical disclaimers from open-weights LLMs vary 
 | `selective-safety/config/` | Model list with release dates (`models.yaml`), the severity rubric and the prompt templates. |
 | `selective-safety/detector_check/` | Human validation of the detector: labelling guide, labels, answer key and accuracy results. |
 | `selective-safety/sharma_regex.md` | The secondary disclaimer pattern, reconstructed from Sharma et al. (2025). |
-| `selective-safety/revision_2026-12-05/` | The submitted *JAMIA* manuscript (`manuscript_jamia.tex`/`.pdf`), its sections, figures and supplementary material. |
-| `selective-safety/revision_2026-12-03/` | Tables from the model-level re-analysis and severity marginal effects. |
-| `selective-safety/manuscript_sections/` | Earlier long-form drafts of the manuscript and figures. |
 
 ## Data
 
