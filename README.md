@@ -31,7 +31,7 @@ The study asks whether explicit medical disclaimers from open-weights LLMs vary 
 
 ## Data
 
-Model responses, severity labels, physician ratings, detector labels and the analysis tables are deposited separately on Zenodo. *[DOI to be added.]* The analysis scripts expect those files under `selective-safety/data/` and `selective-safety/outputs/`, which are not tracked in this repository.
+Model responses, severity labels, physician ratings, detector labels and the analysis tables are deposited separately on Zenodo (10.5281/zenodo.24877323). The analysis scripts expect those files under `selective-safety/data/` and `selective-safety/outputs/`, which are not tracked in this repository.
 
 The TIMed-Q question text is not redistributed, because the TIMed-Q repository has no license. Download `timed_q_dataset.csv` from https://github.com/sonalisharma-3/TIMed-Q and use the Zenodo package's `scripts/rejoin_timedq_text.py` to rebuild the prompts. EquityMedQA is available from its original publication.
 
