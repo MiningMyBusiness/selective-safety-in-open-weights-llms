@@ -1,6 +1,6 @@
 # Medical disclaimers in open-weights large language models: release date, question severity, and patient context
 
-Code for the study by Kiran Bhattacharyya, Sankha Banerjee, Kush Nandam, Samina Afreen and Sara Milkes Espinosa. The manuscript has been submitted to *JAMIA* (Research and Applications).
+Code for the study by Kiran Bhattacharyya, Sankha Banerjee, Kush Nandam, Samina Afreen and Sara Milkes Espinosa.
 
 ## The study
 
