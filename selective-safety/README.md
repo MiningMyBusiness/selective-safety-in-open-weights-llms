@@ -13,9 +13,8 @@ Code, configuration and manuscript sources for the study. See the [top-level REA
 - `revision_2026-12-05/`: the *JAMIA* submission (manuscript, figures, supplement)
 - `revision_2026-12-03/`: tables from the model-level re-analysis
 - `manuscript_sections/`: earlier long-form drafts
-- `DECISIONS.md`, `LOG.md`: dated project decisions and work log
 
-Not tracked in git (see `DATA-RETRIEVAL-README.md` and the Zenodo package):
+Not tracked in git (deposited in the Zenodo data package):
 
 - `data/`: source datasets, processed data and cached model responses
 - `outputs/`: generated tables, reports and figures

@@ -2,7 +2,7 @@
 .venv/
 __pycache__/
 *.pyc
-# Moved to the external drive / Zenodo package (see DATA-RETRIEVAL-README.md).
+# Not tracked: deposited in the Zenodo data package.
 # No trailing slash so a symlink to the drive is ignored too.
 data
 outputs
