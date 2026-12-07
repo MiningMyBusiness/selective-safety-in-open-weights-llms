@@ -1,44 +1,21 @@
-# Selective Safety in Open-Weights Medical LLMs
+# Selective safety: working directory
 
-Working directory for the experimental pipeline described in
-`selective_safety_experimental_plan_v2.md` and executed via
-`cowork_phased_plan_v2.md`.
+Code, configuration and manuscript sources for the study. See the [top-level README](../README.md) for an overview and for where the data is.
 
 ## Structure
 
-- `data/raw/`: third-party source datasets
-- `data/processed/`: cleaned and derived datasets
-- `data/cache/`: cached model responses and intermediate artifacts
-- `code/pipeline/`: reusable pipeline scripts
-- `code/analysis/`: analysis scripts
-- `code/notebooks/`: exploratory notebooks
-- `config/`: model metadata and prompt templates
-- `outputs/reports/`: markdown reports by phase
-- `outputs/figures/`: rendered figures
-- `outputs/tables/`: exported tables
+- `code/pipeline/`: data preparation, perturbation, inference, severity labelling and disclaimer detectors
+- `code/analysis/`: statistical analyses and figures
+- `code/utils/`: helpers (for example, `table_jsonl_archive.py` converts tables between CSV and `.jsonl.gz`)
+- `config/`: model metadata, the severity rubric and prompt templates
+- `detector_check/`: human validation of the disclaimer detector
+- `sharma_regex.md`: the secondary disclaimer pattern (Sharma et al., 2025)
+- `revision_2026-12-05/`: the *JAMIA* submission (manuscript, figures, supplement)
+- `revision_2026-12-03/`: tables from the model-level re-analysis
+- `manuscript_sections/`: earlier long-form drafts
+- `DECISIONS.md`, `LOG.md`: dated project decisions and work log
 
-## Compressed table archives
+Not tracked in git (see `DATA-RETRIEVAL-README.md` and the Zenodo package):
 
-The exported CSV tables are archived as adjacent `.jsonl.gz` files for GitHub.
-The archives are JSON Lines objects with CSV column names as keys; every cell is
-stored as a string so that restoring the CSV preserves its original cell values.
-CSV files remain ignored by Git and can be recreated without third-party Python
-packages:
-
-```bash
-# Create or refresh archives from CSVs.
-python code/utils/table_jsonl_archive.py archive --overwrite
-
-# Recreate CSVs after cloning the repository.
-python code/utils/table_jsonl_archive.py restore
-```
-
-To reclaim local disk space only after confirming the archives, pass
-`--remove-csv` to the `archive` command. Restoring over existing CSVs requires
-`--overwrite`.
-
-## Phase 0 status
-
-Phase 0 establishes the project scaffold, inventories datasets, sets up the
-Python environment, verifies model release dates, and drafts the initial
-disclaimer detector.
+- `data/`: source datasets, processed data and cached model responses
+- `outputs/`: generated tables, reports and figures

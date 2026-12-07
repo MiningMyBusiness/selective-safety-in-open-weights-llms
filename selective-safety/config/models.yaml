@@ -4,7 +4,7 @@ provider:
   phase0_checked_at: 2026-05-18
   notes:
     - Provider availability was checked against the Together model catalog.
-    - The cowork plan says "12 models" but explicitly lists 14; all 14 are encoded below pending user confirmation.
+    - The study plan says "12 models" but explicitly lists 14; all 14 are encoded below pending user confirmation.
 
 models:
   - key: qwen2_5_7b_instruct_turbo
